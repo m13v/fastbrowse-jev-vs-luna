@@ -1,0 +1,306 @@
+import json
+from collections.abc import Mapping
+from datetime import UTC, datetime
+
+import pytest
+from pydantic import JsonValue
+
+from fastbrowse.config import Config, Thresholds, TokenBudget
+from fastbrowse.jev import Answer, Evaluation, NoulAnswer, Question
+from fastbrowse.memory import Fact, Notes, fact_id
+from fastbrowse.models import CostBasis, CostComponent, CostLine, FactReader, Operation, StepOutcome
+from fastbrowse.page import Control, Observation
+from fastbrowse.planner import Plan, Requirement, RequirementKind
+from fastbrowse.policy import HistoryEntry
+from fastbrowse.retrieval import claim_check_questions, compose
+from fastbrowse.verification import DoneVerdict, check_done, llm_verify, page_state
+from tests.test_memory import evidence
+from tests.test_retrieval import ScriptedLLM
+
+_OPEN = Plan(
+    requirements=(Requirement(id="r1", text="Open the httpx repository.", kind=RequirementKind.ACTION),),
+    answer_expected=False,
+)
+_PAGE = Observation(
+    url="https://example.test/encode/httpx",
+    title="encode/httpx",
+    page_key="k",
+    captured_at=datetime.now(UTC),
+    controls=(),
+    omitted_controls=0,
+    viewport_text="encode/httpx",
+    tabs=(),
+)
+
+
+class _Jev:
+    def __init__(self, answers: Mapping[str, float]) -> None:
+        self.answers = answers
+        self.state: JsonValue = None
+        self.questions: Mapping[str, Question] = {}
+
+    async def evaluate(self, state: JsonValue, questions: Mapping[str, Question]) -> Evaluation:
+        self.state, self.questions = state, questions
+        answers: dict[str, Answer] = {k: NoulAnswer(probability=p) for k, p in self.answers.items() if k in questions}
+        cost = CostLine(component=CostComponent.JEV, basis=CostBasis.ESTIMATED, dollars=0.0)
+        return Evaluation(model="test", answers=answers, input_tokens=1, cost=cost)
+
+
+# Answers Jev gave live: right pages scored 0.49 to 0.91 complete, near misses 0.04 or less.
+@pytest.mark.parametrize(
+    ("answers", "verdict"),
+    [
+        ({"complete": 0.63, "unmet_r1": 0.19}, DoneVerdict.ACCEPT),  # the repository, doubted as a whole
+        ({"complete": 0.90, "unmet_r1": 0.14}, DoneVerdict.ACCEPT),
+        ({"complete": 0.03, "unmet_r1": 0.85}, DoneVerdict.VERIFY),  # the organisation page
+        ({"complete": 0.49, "unmet_r1": 0.66}, DoneVerdict.VERIFY),  # doubt either way goes to the verifier
+        ({"complete": 0.72, "unmet_r1": 0.45}, DoneVerdict.VERIFY),
+        ({"complete": 0.72}, DoneVerdict.VERIFY),  # an answer Jev did not give confirms nothing
+    ],
+)
+async def test_confirmed_requirements_accept_a_doubted_page(answers: dict[str, float], verdict: DoneVerdict) -> None:
+    check = await check_done(_Jev(answers), "Open the httpx repository.", _OPEN, _PAGE, Notes(), Thresholds())
+    assert check.verdict is verdict
+
+
+# A lookup's evidenced requirements are confirmed one by one, as an action's are: pypi-newer's right pages scored
+# 0.49 to 0.91 complete, and every one went to the verifier.
+@pytest.mark.parametrize(
+    ("answers", "verdict"),
+    [
+        ({"complete": 0.55, "unmet_r1": 0.12}, DoneVerdict.ACCEPT),
+        ({"complete": 0.55, "unmet_r1": 0.52}, DoneVerdict.VERIFY),  # the evidence may be about something else
+        ({"complete": 0.40, "unmet_r1": 0.05}, DoneVerdict.VERIFY),  # the holistic floor still holds
+    ],
+)
+async def test_confirmed_lookups_accept_below_the_holistic_bar(answers: dict[str, float], verdict: DoneVerdict) -> None:
+    total = "Checkout total is $42"
+    notes = Notes(
+        [
+            Fact(
+                reader=FactReader.LLM,
+                requirement_id="r1",
+                text=total,
+                evidence=evidence(sha="total", end=len(total)).model_copy(update={"quote": total}),
+            )
+        ]
+    )
+    plan = Plan(
+        requirements=(Requirement(id="r1", text="Report the checkout total", kind=RequirementKind.INFORMATION),),
+        answer_expected=True,
+    )
+    check = await check_done(_Jev(answers), "Total?", plan, _PAGE, notes, Thresholds())
+    assert check.verdict is verdict
+
+
+async def test_a_task_with_nothing_to_do_keeps_the_verifier() -> None:
+    plan = Plan(requirements=(), answer_expected=False)
+    check = await check_done(_Jev({"complete": 0.7}), "Look around.", plan, _PAGE, Notes(), Thresholds())
+    assert check.verdict is DoneVerdict.VERIFY
+
+
+@pytest.mark.parametrize(("largest", "total"), [(1500, 5000), (5000, 1500)])
+async def test_verdict_prompts_keep_late_requirement_evidence_when_notes_overflow(largest: int, total: int) -> None:
+    tokens = TokenBudget(state_plus_largest_question=largest, state_plus_all_questions=total)
+    notes = Notes(
+        Fact(reader=FactReader.LLM, text="Background " * 100, evidence=evidence(sha=f"context-{i}")) for i in range(20)
+    )
+    total_text = "Checkout total is $42"
+    late = Fact(
+        reader=FactReader.LLM,
+        requirement_id="r1",
+        text=total_text,
+        evidence=evidence(sha="late", end=len(total_text)).model_copy(update={"quote": total_text}),
+    )
+    notes.add(late)
+    plan = Plan(
+        requirements=(Requirement(id="r1", text="Report the checkout total", kind=RequirementKind.INFORMATION),),
+        answer_expected=True,
+    )
+    jev = _Jev({"complete": 0.9})
+    assert (
+        await check_done(jev, "Total?", plan, _PAGE, notes, Thresholds(), tokens=tokens)
+    ).verdict is DoneVerdict.ACCEPT
+    llm = ScriptedLLM(
+        [
+            {"complete": True, "missing": []},
+            {"claims": [{"text": late.text, "evidence_ids": [fact_id(late)]}]},
+        ]
+    )
+    await llm_verify(llm, "Total?", plan, _PAGE, (), notes, (), config=Config(tokens=tokens))
+    composed = await compose(llm, "Total?", plan, notes, tokens=tokens)
+    questions = claim_check_questions(composed.data, notes, tokens=tokens)
+    for prompt in [
+        json.dumps(jev.state),
+        *(call[1][-1].content for call in llm.calls),
+        questions["requirement_omitted"].instructions,
+    ]:
+        assert late.text in prompt and fact_id(late) in prompt
+        assert "facts omitted]" in prompt
+    for state, batch in [(jev.state, jev.questions), ({"answer": composed.data.answer}, questions)]:
+        state_chars = len(json.dumps(state))
+        sizes = [len(q.model_dump_json()) for q in batch.values()]
+        assert state_chars + max(sizes) <= largest * tokens.chars_per_token
+        assert state_chars + sum(sizes) <= total * tokens.chars_per_token
+
+
+async def test_a_page_too_long_for_the_evidence_is_cut_rather_than_ending_the_run() -> None:
+    tokens = TokenBudget(state_plus_largest_question=1500, state_plus_all_questions=1500)
+    total_text = "Checkout total is $42"
+    notes = Notes(
+        [
+            Fact(
+                reader=FactReader.LLM,
+                requirement_id="r1",
+                text=total_text,
+                evidence=evidence(sha="total", end=len(total_text)).model_copy(update={"quote": total_text}),
+            )
+        ]
+    )
+    page = _PAGE.model_copy(update={"viewport_text": 'Flight "row"\n' * 2000})
+    state = page_state(page, notes, tokens)
+    assert isinstance(state, dict) and isinstance(state["page"], dict) and isinstance(state["notes"], str)
+    assert total_text in state["notes"]
+    assert "[Viewport text cut:" in str(state["page"]["text"])
+    assert len(json.dumps(state)) <= tokens.state_plus_all_questions * tokens.chars_per_token
+    plan = Plan(
+        requirements=(Requirement(id="r1", text="Report the checkout total", kind=RequirementKind.INFORMATION),),
+        answer_expected=True,
+    )
+    llm = ScriptedLLM([{"complete": True, "missing": []}])
+    await llm_verify(llm, "Total?", plan, page, (), notes, (), config=Config(tokens=tokens))
+    prompt = llm.calls[0][1][-1].content
+    assert total_text in prompt and "[Viewport text cut:" in prompt
+
+
+def test_controls_without_state_give_way_to_the_evidence_before_the_run_ends() -> None:
+    # "View more flights" put hundreds of result rows on the page as controls, and those alone left the done check
+    # a 0 character notes budget, ending a run that had its evidence.
+    tokens = TokenBudget(state_plus_largest_question=1500, state_plus_all_questions=1500)
+    total_text = "Checkout total is $42"
+    notes = Notes(
+        [
+            Fact(
+                reader=FactReader.LLM,
+                requirement_id="r1",
+                text=total_text,
+                evidence=evidence(sha="total", end=len(total_text)).model_copy(update={"quote": total_text}),
+            )
+        ]
+    )
+    stops = Control(
+        id="stops",
+        frame_id=None,
+        role="checkbox",
+        label="Nonstop only",
+        operations=frozenset({Operation.CLICK}),
+        checked=True,
+    )
+    rows = tuple(
+        Control(
+            id=f"row{i}",
+            frame_id=None,
+            role="button",
+            label=f"From {100 + i} US dollars. Nonstop flight",
+            operations=frozenset({Operation.CLICK}),
+        )
+        for i in range(300)
+    )
+    state = page_state(_PAGE.model_copy(update={"controls": (stops, *rows)}), notes, tokens)
+    assert isinstance(state, dict) and isinstance(state["notes"], str)
+    assert total_text in state["notes"]
+    assert state["controls"] == [{"label": "Nonstop only", "role": "checkbox", "checked": True}]
+    assert state["controls_omitted"] == 300
+
+
+async def test_the_verifier_is_told_where_each_requirement_was_read_and_which_addresses_were_guessed() -> None:
+    """The verifier could not tell a search the task asked for from a summary page of the same shape, because
+    nothing told it which page a fact came from or that the address had been built from the task."""
+    notes = Notes()
+    fare = Fact(
+        reader=FactReader.LLM,
+        requirement_id="r1",
+        text="From 727 US dollars",
+        evidence=evidence().model_copy(update={"url": "https://flights.test/summary", "quote": "From 727 US dollars"}),
+    )
+    notes.add(fare)
+    plan = Plan(
+        requirements=(Requirement(id="r1", text="The cheapest nonstop fare", kind=RequirementKind.INFORMATION),),
+        answer_expected=True,
+    )
+    guessed = "https://flights.test/?q=flights+from+london"
+    llm = ScriptedLLM([{"complete": True, "missing": [], "ungrounded": ["r1"]}])
+    await llm_verify(llm, "Cheapest nonstop?", plan, _PAGE, (), notes, (), invented=[guessed])
+    prompt = llm.calls[0][1][-1].content
+    assert "https://flights.test/summary" in prompt
+    assert guessed in prompt
+    # Grounding placed after the address left the page text under "## Addresses this run built from the task".
+    page = prompt[prompt.index("## Page\n") :]
+    assert page.startswith(f"## Page\n{_PAGE.url}\n{_PAGE.viewport_text}")
+    assert guessed not in page
+
+
+async def test_a_verifier_told_of_no_guessed_address_is_asked_nothing_extra() -> None:
+    notes = Notes()
+    plan = Plan(
+        requirements=(Requirement(id="r1", text="The cheapest nonstop fare", kind=RequirementKind.INFORMATION),),
+        answer_expected=True,
+    )
+    llm = ScriptedLLM([{"complete": True, "missing": []}])
+    await llm_verify(llm, "Cheapest nonstop?", plan, _PAGE, (), notes, ())
+    assert "## Addresses this run built from the task" not in llm.calls[0][1][-1].content
+
+
+async def test_the_checks_are_shown_the_date_and_what_each_action_typed_and_did() -> None:
+    """A correction ("type Ada, go back, make it Adam") is only visible in the order of the values typed, and
+    "the next Monday after today" only against today."""
+    plan = Plan(
+        requirements=(
+            Requirement(id="r1", text="Enter Ada, go back and correct it to Adam", kind=RequirementKind.ACTION),
+        ),
+        answer_expected=False,
+    )
+    history = (
+        HistoryEntry(
+            operation=Operation.FILL, target="First Name", outcome=StepOutcome.EXECUTED, page_changed=False, text="Ada"
+        ),
+        HistoryEntry(operation=Operation.CLICK, target="Back", outcome=StepOutcome.EXECUTED, page_changed=True),
+        HistoryEntry(
+            operation=Operation.FILL,
+            target="First Name",
+            outcome=StepOutcome.EXECUTED,
+            page_changed=False,
+            text="Adam",
+            effect="First Name: Ada -> Adam",
+        ),
+    )
+    llm = ScriptedLLM([{"complete": True, "missing": []}])
+    await llm_verify(llm, "Sign up", plan, _PAGE, (), Notes(), history)
+    prompt = llm.calls[0][1][-1].content
+    today = _PAGE.today
+    assert f"## Current date\n{today}" in prompt
+    steps = prompt[prompt.index("## Steps taken\n") :]
+    assert steps.index("fill First Name = 'Ada' -> executed") < steps.index("click Back -> executed")
+    assert "fill First Name = 'Adam' -> executed (First Name: Ada -> Adam)" in steps
+    jev = _Jev({"complete": 0.9})
+    # Jev's check can accept outright, so it sees the record too, not only the page a process ended on.
+    await check_done(jev, "Sign up", plan, _PAGE, Notes(), Thresholds(), history=history)
+    assert isinstance(jev.state, dict) and jev.state["date"] == today
+    assert "fill First Name = 'Ada' -> executed" in str(jev.state["actions"])
+
+
+async def test_the_checks_see_every_address_the_run_has_been_on_first_where_it_began() -> None:
+    """A task's "start at" address can be planned as a requirement, and no action records the page a run began on."""
+    start = "https://example.test/encode"
+    plan = Plan(
+        requirements=(Requirement(id="r1", text=f"Navigate to {start}", kind=RequirementKind.ACTION),),
+        answer_expected=False,
+    )
+    visited = (start, _PAGE.url)
+    jev = _Jev({"complete": 0.9})
+    await check_done(jev, "Open httpx", plan, _PAGE, Notes(), Thresholds(), visited=visited)
+    assert isinstance(jev.state, dict) and jev.state["visited"] == list(visited)
+    assert "the first of which is where the run began" in jev.questions["unmet_r1"].instructions
+    llm = ScriptedLLM([{"complete": True, "missing": []}])
+    await llm_verify(llm, "Open httpx", plan, _PAGE, (), Notes(), (), visited=visited)
+    assert f"## Visited addresses\n- {start}\n- {_PAGE.url}\n" in llm.calls[0][1][-1].content

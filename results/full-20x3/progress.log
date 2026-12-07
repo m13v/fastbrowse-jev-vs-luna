@@ -1,0 +1,244 @@
+Received duplicate response for request 44 - ignoring
+1-mock-sign-in-fast PASS 7.1 
+1-mock-sign-in-direct PASS 12.2 
+1-mock-sign-in-two-step-direct PASS 86.76 
+Received duplicate response for request 45 - ignoring
+Received duplicate response for request 146 - ignoring
+1-mock-sign-in-two-step-fast PASS 16.85 
+Received duplicate response for request 46 - ignoring
+1-mock-sign-in-code-given-fast PASS 9.45 
+1-mock-sign-in-code-given-direct PASS 24.88 
+1-mock-sign-out-direct PASS 12.24 
+Received duplicate response for request 50 - ignoring
+1-mock-sign-out-fast PASS 20.0 
+Received duplicate response for request 48 - ignoring
+1-mock-basket-fast PASS 14.69 
+1-mock-basket-direct PASS 20.97 
+1-mock-order-validation-direct PASS 20.23 
+Received duplicate response for request 47 - ignoring
+Received duplicate response for request 63 - ignoring
+Received duplicate response for request 79 - ignoring
+Received duplicate response for request 93 - ignoring
+Received duplicate response for request 107 - ignoring
+Received duplicate response for request 123 - ignoring
+Received duplicate response for request 183 - ignoring
+Received duplicate response for request 221 - ignoring
+1-mock-order-validation-fast PASS 13.08 
+Received duplicate response for request 46 - ignoring
+1-mock-order-pause-fast PASS 21.08 
+1-mock-order-pause-direct PASS 19.4 
+1-mock-password-change-direct PASS 12.64 
+Received duplicate response for request 46 - ignoring
+Received duplicate response for request 61 - ignoring
+Received duplicate response for request 76 - ignoring
+Received duplicate response for request 90 - ignoring
+Received duplicate response for request 105 - ignoring
+Received duplicate response for request 120 - ignoring
+1-mock-password-change-fast PASS 6.55 
+Received duplicate response for request 54 - ignoring
+Received duplicate response for request 101 - ignoring
+Received duplicate response for request 116 - ignoring
+1-mock-password-pause-fast PASS 17.51 
+1-mock-password-pause-direct PASS 13.25 
+1-mock-cheapest-product-direct PASS 10.26 
+1-mock-cheapest-product-fast FAIL 18.88 wrong product name='Paper Filters - GBP 4.60' price=89.99
+1-mock-priciest-product-fast PASS 21.2 
+1-mock-priciest-product-direct PASS 10.24 
+1-mock-stock-count-direct PASS 7.69 
+1-mock-stock-count-fast PASS 3.28 
+Received duplicate response for request 43 - ignoring
+Received duplicate response for request 92 - ignoring
+Received duplicate response for request 238 - ignoring
+1-mock-sign-in-per-digit-fast PASS 30.82 
+1-mock-sign-in-per-digit-direct PASS 16.59 
+1-mock-iframe-note-direct PASS 9.83 
+1-mock-iframe-note-fast PASS 4.01 
+1-mock-shadow-dom-fast PASS 4.22 
+1-mock-shadow-dom-direct PASS 8.44 
+1-mock-infinite-scroll-direct PASS 27.42 
+1-mock-infinite-scroll-fast PASS 4.54 
+Received duplicate response for request 21 - ignoring
+Received duplicate response for request 80 - ignoring
+1-mock-support-portal-fast PASS 5.93 
+1-mock-support-portal-direct PASS 26.07 
+1-mock-compare-prices-direct PASS 21.86 
+Received duplicate response for request 40 - ignoring
+1-mock-compare-prices-fast PASS 9.88 
+1-mock-pagination-exhaustion-fast PASS 12.67 
+1-mock-pagination-exhaustion-direct PASS 15.2 
+1-mock-report-total-direct PASS 9.03 
+1-mock-report-total-fast PASS 5.43 
+Received duplicate response for request 63 - ignoring
+Received duplicate response for request 83 - ignoring
+Received duplicate response for request 101 - ignoring
+Received duplicate response for request 135 - ignoring
+Received duplicate response for request 154 - ignoring
+Received duplicate response for request 172 - ignoring
+2-mock-password-change-fast PASS 14.05 
+2-mock-password-change-direct PASS 16.63 
+2-mock-password-pause-direct PASS 32.24 
+Received duplicate response for request 129 - ignoring
+Received duplicate response for request 199 - ignoring
+Received duplicate response for request 225 - ignoring
+2-mock-password-pause-fast PASS 32.22 
+2-mock-cheapest-product-fast FAIL 23.6 wrong product name='Paper Filters - GBP 4.60' price=4.6
+2-mock-cheapest-product-direct PASS 16.74 
+2-mock-priciest-product-direct PASS 9.83 
+2-mock-priciest-product-fast FAIL 21.98 answer lacks ['Drum Roaster']: 'The most expensive product is the Burr Grinder, priced at GBP 89.99. [2](<http://127.0.0.1:53568/shop#:~:text=Blue%20Kettle%20%2D%20GBP%20
+2-mock-stock-count-fast PASS 12.34 
+2-mock-stock-count-direct PASS 6.83 
+2-mock-sign-in-per-digit-direct PASS 14.68 
+Received duplicate response for request 49 - ignoring
+Received duplicate response for request 151 - ignoring
+2-mock-sign-in-per-digit-fast PASS 21.58 
+2-mock-iframe-note-fast PASS 4.16 
+2-mock-iframe-note-direct PASS 9.47 
+2-mock-shadow-dom-direct PASS 9.67 
+2-mock-shadow-dom-fast PASS 4.48 
+2-mock-infinite-scroll-fast PASS 4.47 
+2-mock-infinite-scroll-direct PASS 9.38 
+2-mock-support-portal-direct PASS 82.85 
+Received duplicate response for request 20 - ignoring
+Received duplicate response for request 80 - ignoring
+2-mock-support-portal-fast PASS 5.63 
+Received duplicate response for request 39 - ignoring
+Received duplicate response for request 68 - ignoring
+2-mock-compare-prices-fast PASS 13.88 
+2-mock-compare-prices-direct PASS 8.19 
+2-mock-pagination-exhaustion-direct PASS 10.66 
+compose dropped claim with unknown citation references: ['7ce3d182bcf40e8b']
+2-mock-pagination-exhaustion-fast PASS 13.49 
+2-mock-report-total-fast PASS 5.3 
+2-mock-report-total-direct PASS 11.51 
+2-mock-sign-in-direct PASS 10.91 
+Received duplicate response for request 45 - ignoring
+2-mock-sign-in-fast PASS 6.77 
+Received duplicate response for request 46 - ignoring
+Received duplicate response for request 96 - ignoring
+Received duplicate response for request 139 - ignoring
+Received duplicate response for request 233 - ignoring
+Received duplicate response for request 242 - ignoring
+2-mock-sign-in-two-step-fast PASS 26.46 
+2-mock-sign-in-two-step-direct PASS 16.92 
+2-mock-sign-in-code-given-direct PASS 11.76 
+Received duplicate response for request 47 - ignoring
+2-mock-sign-in-code-given-fast PASS 9.57 
+Received duplicate response for request 56 - ignoring
+2-mock-sign-out-fast PASS 20.02 
+2-mock-sign-out-direct PASS 12.79 
+2-mock-basket-direct PASS 16.19 
+Received duplicate response for request 44 - ignoring
+2-mock-basket-fast PASS 15.46 
+Received duplicate response for request 49 - ignoring
+Received duplicate response for request 64 - ignoring
+Received duplicate response for request 79 - ignoring
+Received duplicate response for request 92 - ignoring
+Received duplicate response for request 105 - ignoring
+Received duplicate response for request 121 - ignoring
+Received duplicate response for request 179 - ignoring
+Received duplicate response for request 216 - ignoring
+2-mock-order-validation-fast PASS 13.71 
+2-mock-order-validation-direct PASS 30.99 
+2-mock-order-pause-direct PASS 75.68 
+Received duplicate response for request 56 - ignoring
+2-mock-order-pause-fast PASS 18.64 
+3-mock-shadow-dom-fast PASS 9.74 
+3-mock-shadow-dom-direct PASS 28.1 
+3-mock-infinite-scroll-direct PASS 44.35 
+Received duplicate response for request 46 - ignoring
+3-mock-infinite-scroll-fast PASS 20.46 
+Received duplicate response for request 20 - ignoring
+Received duplicate response for request 82 - ignoring
+3-mock-support-portal-fast PASS 6.55 
+3-mock-support-portal-direct PASS 120.68 
+3-mock-compare-prices-direct PASS 16.96 
+Received duplicate response for request 33 - ignoring
+Received duplicate response for request 40 - ignoring
+3-mock-compare-prices-fast PASS 16.71 
+compose dropped claim with unknown citation references: ['7ce3d182bcf40e8b']
+3-mock-pagination-exhaustion-fast PASS 12.19 
+3-mock-pagination-exhaustion-direct PASS 12.31 
+3-mock-report-total-direct PASS 9.8 
+3-mock-report-total-fast FAIL 16.5 answer does not state 139.79: ''
+Received duplicate response for request 43 - ignoring
+3-mock-sign-in-fast PASS 6.52 
+3-mock-sign-in-direct PASS 15.28 
+3-mock-sign-in-two-step-direct PASS 19.55 
+Received duplicate response for request 54 - ignoring
+Received duplicate response for request 106 - ignoring
+Received duplicate response for request 130 - ignoring
+3-mock-sign-in-two-step-fast PASS 20.81 
+Received duplicate response for request 42 - ignoring
+Received duplicate response for request 43 - ignoring
+Received duplicate response for request 61 - ignoring
+3-mock-sign-in-code-given-fast PASS 29.76 
+3-mock-sign-in-code-given-direct PASS 41.6 
+3-mock-sign-out-direct PASS 20.42 
+Received duplicate response for request 45 - ignoring
+3-mock-sign-out-fast FAIL 51.96 Runtime.evaluate failed (ConnectionClosedError)
+Python(86433) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+3-mock-basket-fast FAIL 94.34 RuntimeError: Chrome did not start DevTools within 90s
+Python(89204) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(89205) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(89210) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+3-mock-basket-direct FAIL 0.12 RuntimeError: Chrome exited with status -6 before DevTools started
+Python(91224) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(91378) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(91386) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+3-mock-order-validation-direct FAIL 1.47 RuntimeError: Chrome exited with status -6 before DevTools started
+Python(98404) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(98406) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(98416) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+3-mock-order-validation-fast FAIL 0.14 RuntimeError: Chrome exited with status -6 before DevTools started
+Python(6489) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(6490) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(6501) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+3-mock-order-pause-fast FAIL 0.11 RuntimeError: Chrome exited with status -6 before DevTools started
+Received duplicate response for request 45 - ignoring
+Received duplicate response for request 46 - ignoring
+3-mock-basket-fast PASS 13.19 
+3-mock-basket-direct PASS 41.58 
+3-mock-order-validation-direct PASS 23.76 
+Received duplicate response for request 45 - ignoring
+Received duplicate response for request 60 - ignoring
+Received duplicate response for request 75 - ignoring
+Received duplicate response for request 89 - ignoring
+Received duplicate response for request 102 - ignoring
+Received duplicate response for request 117 - ignoring
+Received duplicate response for request 197 - ignoring
+Received duplicate response for request 237 - ignoring
+3-mock-order-validation-fast PASS 17.86 
+Received duplicate response for request 51 - ignoring
+3-mock-order-pause-fast PASS 13.89 
+3-mock-order-pause-direct PASS 31.79 
+3-mock-password-change-direct PASS 34.83 
+Received duplicate response for request 47 - ignoring
+Received duplicate response for request 63 - ignoring
+Received duplicate response for request 78 - ignoring
+Received duplicate response for request 91 - ignoring
+Received duplicate response for request 106 - ignoring
+Received duplicate response for request 121 - ignoring
+3-mock-password-change-fast PASS 8.81 
+Received duplicate response for request 51 - ignoring
+Received duplicate response for request 97 - ignoring
+Received duplicate response for request 112 - ignoring
+3-mock-password-pause-fast PASS 10.1 
+3-mock-password-pause-direct PASS 25.42 
+3-mock-cheapest-product-direct FAIL 4.36 wrong product name='Stoneware Mug' price=8.75
+3-mock-cheapest-product-fast FAIL 20.66 wrong product name='Paper Filters - GBP 4.60' price=89.99
+3-mock-priciest-product-fast FAIL 24.96 answer lacks ['Drum Roaster', '210']: ''
+3-mock-priciest-product-direct PASS 14.12 
+3-mock-stock-count-direct PASS 12.99 
+3-mock-stock-count-fast PASS 5.22 
+Received duplicate response for request 20 - ignoring
+Received duplicate response for request 45 - ignoring
+Received duplicate response for request 79 - ignoring
+Received duplicate response for request 97 - ignoring
+Received duplicate response for request 172 - ignoring
+Received duplicate response for request 217 - ignoring
+Received duplicate response for request 247 - ignoring
+3-mock-sign-in-per-digit-fast PASS 32.95 
+3-mock-sign-in-per-digit-direct FAIL 57.87 katherine@example.com never signed in (signed in: nobody)
+3-mock-iframe-note-direct PASS 32.86 
+3-mock-iframe-note-fast PASS 5.49 
+Finished all 120 trials.

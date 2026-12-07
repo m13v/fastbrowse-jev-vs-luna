@@ -1,0 +1,110 @@
+{
+  "task": "mock-sign-out",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as grace@example.com with the saved password, then sign out and tell me you are signed out.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184879.213792,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184879-vMcIxqdJDTQ0LEE5ITef",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0050716,
+      "input": 20027,
+      "output": 65,
+      "ended": 1796184880.306864
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184880.453409,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184880-7iZNkVWDBku7GCUtNQh2",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00077833,
+      "input": 20116,
+      "output": 355,
+      "ended": 1796184882.447368
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184882.9325361,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184882-ax0ltW3itlZZ2PPSAssE",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00082336,
+      "input": 20614,
+      "output": 296,
+      "ended": 1796184884.8622122
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184885.463985,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184885-NELqucV1zfNEbF9Hp3OH",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00081632,
+      "input": 21196,
+      "output": 258,
+      "ended": 1796184886.963972
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184887.5711339,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184887-lKDSi9AhOAdqDw5rwhwU",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00072171,
+      "input": 21525,
+      "output": 215,
+      "ended": 1796184889.0121799
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184889.401942,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184889-55yUmQlWSAwWreKCDrHB",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00053604,
+      "input": 21817,
+      "output": 32,
+      "ended": 1796184890.219439
+    }
+  ],
+  "wall_started": 1796184877.435094,
+  "chrome_s": 0.45652720890939236,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    context = browser.contexts[0]\n    page = context.new_page()\n    page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n    print('URL:', page.url)\n    print('TITLE:', page.title())\n    print('BODY:', page.locator('body').inner_text()[:3000])\n    print('INPUTS:', page.locator('input').evaluate_all(\\\"els => els.map(e => ({type:e.type, name:e.name, placeholder:e.placeholder, label:e.getAttribute('aria-label')}))\\\"))\n    print('BUTTONS:', page.locator('button').all_text_contents())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page = browser.contexts[0].new_page()\n    page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n    page.locator('input[name=email]').fill('grace@example.com')\n    page.locator('input[name=password]').fill(os.environ['FIXTURE_VALUE'])\n    page.get_by_role('button', name='Sign in').click()\n    page.wait_for_load_state('domcontentloaded')\n    print('AFTER LOGIN URL:', page.url)\n    print('AFTER LOGIN BODY:', page.locator('body').inner_text()[:2000])\n    print('LINKS:', page.locator('a').evaluate_all(\\\"els => els.map(e => ({text:e.innerText, href:e.href}))\\\"))\n    print('BUTTONS:', page.locator('button').all_text_contents())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page = browser.contexts[0].new_page()\n    page.goto('http://127.0.0.1:53568/account', wait_until='domcontentloaded')\n    if 'grace@example.com' in page.locator('body').inner_text():\n        page.get_by_role('link', name='Sign out').click()\n        page.wait_for_load_state('domcontentloaded')\n    print('URL:', page.url)\n    print('BODY:', page.locator('body').inner_text()[:2000])\n    print('SIGNED_OUT:', 'Sign in' in page.locator('body').inner_text() and 'grace@example.com' not in page.locator('body').inner_text())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page = browser.contexts[0].new_page()\n    page.goto('http://127.0.0.1:53568/account', wait_until='domcontentloaded')\n    body = page.locator('body').inner_text()\n    print('URL:', page.url)\n    print('BODY:', body[:1500])\n    print('HAS_GRACE_IDENTITY:', 'grace@example.com' in body)\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Signed in as grace@example.com, then signed out. I verified the account page redirects to sign-in and no longer shows Grace\u2019s account.",
+  "data": null,
+  "error": null,
+  "e2e_s": 12.785531291970983,
+  "task_s": 11.58498162496835,
+  "wall_ended": 1796184890.492352,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/login",
+    "/account",
+    "/account",
+    "/logout",
+    "/",
+    "/account",
+    "/login"
+  ],
+  "reported_usd": 0.00874736,
+  "unpriced": 0
+}

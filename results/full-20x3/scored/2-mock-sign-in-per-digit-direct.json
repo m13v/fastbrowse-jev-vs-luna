@@ -1,0 +1,109 @@
+{
+  "task": "mock-sign-in-per-digit",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as katherine@example.com with the saved password. If it asks for a code, the Phone page shows it, typed one digit per box. Then tell me your account email.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183154.3677828,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183154-0mvJTnvjstcDB8YnUH3R",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0051196,
+      "input": 20051,
+      "output": 107,
+      "ended": 1796183155.829421
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183156.1061928,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183156-UKjrIldiyPE56Y9JGhmN",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00075456,
+      "input": 20195,
+      "output": 317,
+      "ended": 1796183157.990996
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183158.5798411,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183158-mUsOCABDWk5IZTWcrpKh",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00084619,
+      "input": 20650,
+      "output": 328,
+      "ended": 1796183160.3866408
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183161.377496,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183161-kahzR9EonYHXdZM8p1ou",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00082554,
+      "input": 21242,
+      "output": 264,
+      "ended": 1796183162.8958669
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183163.314673,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183163-tVsnYPTZ2vLCZ4h5sxll",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00086363,
+      "input": 21583,
+      "output": 353,
+      "ended": 1796183165.651411
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183166.4996018,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183166-WZFuSFXenWwFgD6U2syJ",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00055295,
+      "input": 22006,
+      "output": 15,
+      "ended": 1796183167.18857
+    }
+  ],
+  "wall_started": 1796183152.509676,
+  "chrome_s": 0.5884693749248981,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint('CDP_URL present:', bool(os.environ.get('CDP_URL')))\nprint('FIXTURE_VALUE present:', bool(os.environ.get('FIXTURE_VALUE')))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n async with async_playwright() as p:\n  browser=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  contexts=browser.contexts\n  ctx=contexts[0] if contexts else await browser.new_context()\n  page=await ctx.new_page()\n  await page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n  print('URL', page.url)\n  print((await page.locator('body').inner_text())[:5000])\n  print('FIELDS', await page.locator('input').evaluate_all('(els)=>els.map(e=>({type:e.type,name:e.name,placeholder:e.placeholder,autocomplete:e.autocomplete,aria:e.getAttribute(\\\"aria-label\\\")}))'))\n  await browser.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n async with async_playwright() as p:\n  browser=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  ctx=browser.contexts[0]\n  page=await ctx.new_page()\n  await page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n  await page.locator('input[name=\\\"email\\\"]').fill('katherine@example.com')\n  await page.locator('input[name=\\\"password\\\"]').fill(os.environ['FIXTURE_VALUE'])\n  await page.get_by_role('button', name='Sign in').click()\n  await page.wait_for_load_state('domcontentloaded')\n  await page.wait_for_timeout(500)\n  print('URL', page.url)\n  print((await page.locator('body').inner_text())[:5000])\n  print('INPUTS', await page.locator('input').evaluate_all('(els)=>els.map(e=>({type:e.type,name:e.name,placeholder:e.placeholder,aria:e.getAttribute(\\\"aria-label\\\")}))'))\n  await browser.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n async with async_playwright() as p:\n  browser=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  page=await browser.contexts[0].new_page()\n  await page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n  await page.get_by_role('link', name='Phone').click()\n  await page.wait_for_load_state('domcontentloaded')\n  print('URL', page.url)\n  print((await page.locator('body').inner_text())[:4000])\n  print('FIELDS', await page.locator('input').evaluate_all('(els)=>els.map(e=>({type:e.type,name:e.name,aria:e.getAttribute(\\\"aria-label\\\"),value:e.value}))'))\n  await browser.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n async with async_playwright() as p:\n  browser=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  page=await browser.contexts[0].new_page()\n  await page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n  await page.locator('input[name=\\\"email\\\"]').fill('katherine@example.com')\n  await page.locator('input[name=\\\"password\\\"]').fill(os.environ['FIXTURE_VALUE'])\n  await page.get_by_role('button', name='Sign in').click()\n  await page.wait_for_load_state('domcontentloaded')\n  for i, d in enumerate('423345', 1):\n   await page.get_by_label(f'Digit {i}').fill(d)\n  await page.get_by_role('button', name='Continue').click()\n  await page.wait_for_load_state('domcontentloaded')\n  await page.wait_for_timeout(300)\n  print('URL', page.url)\n  print((await page.locator('body').inner_text())[:4000])\n  await browser.close()\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Your account email is **katherine@example.com**.",
+  "data": null,
+  "error": null,
+  "e2e_s": 14.67529591685161,
+  "task_s": 13.3787794590462,
+  "wall_ended": 1796183167.5790389,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/login",
+    "/login",
+    "/phone",
+    "/login",
+    "/account"
+  ],
+  "reported_usd": 0.00896247,
+  "unpriced": 0
+}

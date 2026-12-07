@@ -1,0 +1,123 @@
+{
+  "task": "mock-sign-in-two-step",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as ada@example.com with the saved password. If it asks for a code, the Phone page shows it. Then tell me the item and total of the most expensive order on your orders page.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184577.8593779,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184577-gT3Fjeb09QZXYlLMxFq0",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00503885,
+      "input": 19876,
+      "output": 70,
+      "ended": 1796184578.9084349
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184578.979873,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184579-yLfFtFDd1y2AInakV9TW",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00049456,
+      "input": 19970,
+      "output": 73,
+      "ended": 1796184579.704951
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184579.782859,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184579-WToMzFFPNZM2OPRjEYcr",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00071544,
+      "input": 20080,
+      "output": 288,
+      "ended": 1796184581.59824
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184582.844237,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184582-Z2JfwvM2T68X2uUush4t",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00083514,
+      "input": 20448,
+      "output": 341,
+      "ended": 1796184584.663011
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184586.636292,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184586-vwA2Szh28gMZZHdKMzcq",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00085175,
+      "input": 20909,
+      "output": 327,
+      "ended": 1796184588.460059
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184589.993539,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184590-JzzOJ9MDJ7pF2UvLi6n3",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00079747,
+      "input": 21388,
+      "output": 259,
+      "ended": 1796184591.775399
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184592.914686,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184592-444xYVJN1g5Sh63fToG1",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00054755,
+      "input": 21745,
+      "output": 30,
+      "ended": 1796184593.604991
+    }
+  ],
+  "wall_started": 1796184576.684972,
+  "chrome_s": 0.43277520779520273,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint('CDP_URL set:', bool(os.environ.get('CDP_URL')))\nprint('FIXTURE_VALUE set:', bool(os.environ.get('FIXTURE_VALUE')))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n async with async_playwright() as p:\n  browser=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  ctx=browser.contexts[0]\n  page=await ctx.new_page()\n  await page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n  await page.wait_for_timeout(700)\n  print('URL',page.url)\n  print((await page.locator('body').inner_text())[:5000])\n  for f in await page.locator('input').all():\n   print('INPUT',await f.get_attribute('type'),await f.get_attribute('name'),await f.get_attribute('placeholder'),await f.get_attribute('aria-label'))\n  await page.screenshot(path='/tmp/fixture-login.png')\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); c=b.contexts[0]; page=await c.new_page()\n  await page.goto('http://127.0.0.1:53568/login')\n  await page.locator('input[type=email]').fill('ada@example.com')\n  await page.locator('input[type=password]').fill(os.environ['FIXTURE_VALUE'])\n  await page.get_by_role('button',name='Sign in').click()\n  await page.wait_for_timeout(900)\n  print('AFTER LOGIN',page.url)\n  print((await page.locator('body').inner_text())[:4000])\n  if 'code' in (await page.locator('body').inner_text()).lower() or 'verification' in (await page.locator('body').inner_text()).lower():\n   await page.get_by_role('link',name='Phone').click(); await page.wait_for_timeout(500)\n   print('PHONE',page.url,(await page.locator('body').inner_text())[:3000])\n   await page.screenshot(path='/tmp/fixture-phone.png')\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); c=b.contexts[0]; page=await c.new_page()\n  await page.goto('http://127.0.0.1:53568/login')\n  await page.locator('input[type=email]').fill('ada@example.com')\n  await page.locator('input[type=password]').fill(os.environ['FIXTURE_VALUE'])\n  await page.get_by_role('button',name='Sign in').click(); await page.wait_for_timeout(300)\n  print((await page.locator('body').inner_text())[:1000])\n  await page.locator('input').last.fill('587373')\n  await page.get_by_role('button',name='Continue').click(); await page.wait_for_timeout(700)\n  print('SIGNED',page.url,(await page.locator('body').inner_text())[:3000])\n  # inspect links\n  print('LINKS',[(await a.inner_text(),await a.get_attribute('href')) for a in await page.locator('a').all()])\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=await b.contexts[0].new_page()\n  await page.goto('http://127.0.0.1:53568/login'); await page.locator('input[type=email]').fill('ada@example.com'); await page.locator('input[type=password]').fill(os.environ['FIXTURE_VALUE']); await page.get_by_role('button',name='Sign in').click(); await page.locator('input').last.fill('587373'); await page.get_by_role('button',name='Continue').click(); await page.wait_for_timeout(250)\n  await page.goto('http://127.0.0.1:53568/account/orders'); await page.wait_for_timeout(400)\n  print('URL',page.url); print((await page.locator('body').inner_text())[:6000])\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The most expensive order is **Burr Grinder**, order **A-1002**, totaling **GBP 89.99**.",
+  "data": null,
+  "error": null,
+  "e2e_s": 16.919361874926835,
+  "task_s": 16.02236649999395,
+  "wall_ended": 1796184593.9930491,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/login",
+    "/phone",
+    "/login",
+    "/account",
+    "/login",
+    "/account",
+    "/account/orders"
+  ],
+  "reported_usd": 0.00928076,
+  "unpriced": 0
+}

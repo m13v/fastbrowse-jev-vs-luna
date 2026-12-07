@@ -1,0 +1,108 @@
+{
+  "task": "mock-sign-in",
+  "arm": "direct",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as grace@example.com with the saved password, then tell me the reference and item of the order on your orders page.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186595.829281,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186595-MVRiRMf1VexXvuiFEG49",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0050771,
+      "input": 19885,
+      "output": 106,
+      "ended": 1796186597.137053
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186597.215241,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186597-7XcPimjjBLz25q1Slu2S",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00073424,
+      "input": 20061,
+      "output": 292,
+      "ended": 1796186598.826467
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186599.6979048,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186599-WUD38mArn0kdhD6MXNmc",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00076051,
+      "input": 20484,
+      "output": 253,
+      "ended": 1796186605.100082
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186606.0306969,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186606-QeDAkK3QhkMByodd3C6M",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00071072,
+      "input": 20810,
+      "output": 219,
+      "ended": 1796186607.4588969
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186607.8021271,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186607-SOFA3LCPLiwOcGuvpiyz",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00069899,
+      "input": 21287,
+      "output": 163,
+      "ended": 1796186608.869817
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186609.265781,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186609-ntpz7xn2kFuUpspztMgi",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00050528,
+      "input": 21523,
+      "output": 20,
+      "ended": 1796186610.056833
+    }
+  ],
+  "wall_started": 1796186594.777604,
+  "chrome_s": 0.37475325004197657,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint('CDP_URL', os.environ.get('CDP_URL',''))\nprint('FIXTURE_VALUE_PRESENT', bool(os.environ.get('FIXTURE_VALUE')))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    context=browser.contexts[0]\n    page=context.new_page()\n    page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n    print('URL',page.url)\n    print('TITLE',page.title())\n    print(page.locator('body').inner_text()[:4000])\n    print('INPUTS',page.locator('input').evaluate_all(\\\"els => els.map(e => ({type:e.type,name:e.name,placeholder:e.placeholder,aria:e.getAttribute('aria-label')}))\\\"))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page=browser.contexts[0].new_page()\n    page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n    page.locator('input[name=\\\"email\\\"]').fill('grace@example.com')\n    page.locator('input[name=\\\"password\\\"]').fill(os.environ['FIXTURE_VALUE'])\n    page.get_by_role('button',name='Sign in').click()\n    page.wait_for_load_state('domcontentloaded')\n    page.wait_for_timeout(400)\n    print('URL',page.url)\n    print('TITLE',page.title())\n    print(page.locator('body').inner_text()[:5000])\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page=browser.contexts[0].new_page()\n    page.goto('http://127.0.0.1:53568/account', wait_until='domcontentloaded')\n    print('BODY',page.locator('body').inner_text())\n    print('LINKS',page.locator('a').evaluate_all(\\\"els => els.map(e => ({text:e.innerText,href:e.href}))\\\"))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page=browser.contexts[0].new_page()\n    page.goto('http://127.0.0.1:53568/account/orders', wait_until='domcontentloaded')\n    print('URL',page.url)\n    print('TITLE',page.title())\n    print(page.locator('body').inner_text()[:5000])\nPY\""
+  ],
+  "status": "completed",
+  "answer": "- Reference: **G-2001**\n- Item: **Paper Filters**",
+  "data": null,
+  "error": null,
+  "e2e_s": 15.276906042126939,
+  "task_s": 14.428195542190224,
+  "wall_ended": 1796186610.3535411,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/login",
+    "/account",
+    "/account",
+    "/account/orders"
+  ],
+  "reported_usd": 0.00848684,
+  "unpriced": 0
+}

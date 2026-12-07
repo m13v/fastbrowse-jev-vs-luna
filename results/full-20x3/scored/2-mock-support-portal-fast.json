@@ -1,0 +1,199 @@
+{
+  "task": "mock-support-portal",
+  "arm": "fast",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/portal. Accept the cookie banner, dismiss the modal when it appears, and send a support request with the topic 'billing'. You are authorized to submit the requested action.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183861.370649,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796183862.805515,
+      "generation": "gen-1796183861-Ro5rkbF7laOwfj2UT3SE",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00013,
+      "input": 625,
+      "output": 135
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183861.371058,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796183862.034709,
+      "generation": "gen-1796183861-FfWttWVXQFzjzmzKl3NT",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 4.28e-05,
+      "input": 368,
+      "output": 12
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183862.286677,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183862.4706209,
+      "generation": "gen-dec-1796183862-T8WSqoMwie9GtRyKRGyH",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000107478,
+      "input": 2559,
+      "output": 232
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183862.740693,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183863.0016131,
+      "generation": "gen-dec-1796183862-xfwKBeYtkReZvnWsZhgN",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.6684e-05,
+      "input": 2302,
+      "output": 188
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183863.003221,
+      "schema": "_FieldText",
+      "status": 200,
+      "ended": 1796183863.610869,
+      "generation": "gen-1796183863-u9NWID4oJbAOl5r60Hdg",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 9.65e-05,
+      "input": 865,
+      "output": 20
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183863.620728,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183863.8544588,
+      "generation": "gen-dec-1796183863-JGQTvyJb4l9KTwp2u8ul",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.366e-05,
+      "input": 2230,
+      "output": 155
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183863.855587,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183863.996254,
+      "generation": "gen-dec-1796183863-jmyXitvDNLEmTsTE9F3H",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 2.0118e-05,
+      "input": 479,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183864.289763,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183864.535052,
+      "generation": "gen-dec-1796183864-TYz5RZB4Qst7VnUw3RN7",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.051e-05,
+      "input": 2155,
+      "output": 146
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183864.5364742,
+      "schema": "_FieldText",
+      "status": 200,
+      "ended": 1796183865.219231,
+      "generation": "gen-1796183864-VELKBUbHxd7y3ZNSowqa",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001041,
+      "input": 941,
+      "output": 20
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183865.612153,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183865.778154,
+      "generation": "gen-dec-1796183865-9F968KJnwocJXLgSijGB",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.303e-05,
+      "input": 2215,
+      "output": 146
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183866.0879009,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183866.252734,
+      "generation": "gen-dec-1796183866-8Zd9rHdssEI4vlm4sWON",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.093e-05,
+      "input": 2165,
+      "output": 156
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183866.254715,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183866.475271,
+      "generation": "gen-dec-1796183866-0N4FFX3R5CVllduAmpgt",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 4.8342e-05,
+      "input": 1151,
+      "output": 77
+    }
+  ],
+  "wall_started": 1796183860.845694,
+  "chrome_s": 0.5003155840095133,
+  "decision_model": "jev-1.13",
+  "answer": "",
+  "data": null,
+  "final_url": "http://127.0.0.1:53568/portal",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.001014152,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 264
+    },
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 613
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 429
+    },
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 1072
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 305
+    }
+  ],
+  "e2e_s": 5.631637583952397,
+  "task_s": 5.1193912089802325,
+  "wall_ended": 1796183866.547025,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/portal",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.001014152,
+  "unpriced": 0
+}

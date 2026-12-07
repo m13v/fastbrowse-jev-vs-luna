@@ -1,0 +1,92 @@
+{
+  "task": "mock-compare-prices",
+  "arm": "direct",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/compare. Open the comparison pages from /compare, find which shop sells the Burr Grinder cheaper, and tell me its name.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186087.8396301,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186088-aVizbEHP7IQY4mCwv2O9",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00509035,
+      "input": 20026,
+      "output": 84,
+      "ended": 1796186088.920952
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186089.105044,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186089-s6ZrvBfj0ViNOPl3Z2O3",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00047856,
+      "input": 20168,
+      "output": 42,
+      "ended": 1796186090.06714
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186090.077972,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186090-9EjYQZxJE7CCoOrZwXzK",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0006894,
+      "input": 20234,
+      "output": 269,
+      "ended": 1796186091.858529
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186093.7542531,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186093-XKCsVMHLvSeqqH0m1iVV",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00072547,
+      "input": 20719,
+      "output": 199,
+      "ended": 1796186095.07886
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186096.055177,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186096-5odhOMMmOtY0Gd2u8v8S",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00052392,
+      "input": 21019,
+      "output": 34,
+      "ended": 1796186096.9809139
+    }
+  ],
+  "wall_started": 1796186080.014306,
+  "chrome_s": 4.584154292009771,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  ctx=b.contexts[0]\n  page=ctx.pages[0] if ctx.pages else await ctx.new_page()\n  await page.goto('http://127.0.0.1:53568/compare')\n  await page.wait_for_load_state('domcontentloaded')\n  print('URL',page.url)\n  print((await page.locator('body').inner_text())[:10000])\n  print('LINKS',await page.locator('a').evaluate_all('(els)=>els.map(a=>({text:a.innerText,href:a.href}))'))\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[0]\n  for u in ['http://127.0.0.1:53568/compare/a','http://127.0.0.1:53568/compare/b']:\n   await page.goto(u); await page.wait_for_load_state('domcontentloaded')\n   print('\\\\n',u,'\\\\n',(await page.locator('body').inner_text())[:5000])\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Clerkenwell Coffee sells the Burr Grinder for less: GBP 84.99, compared with GBP 92.50 at Bermondsey Beans.",
+  "data": null,
+  "error": null,
+  "e2e_s": 16.963618583977222,
+  "task_s": 10.132496667094529,
+  "wall_ended": 1796186097.234035,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/compare",
+    "/favicon.ico",
+    "/compare/a",
+    "/compare/b"
+  ],
+  "reported_usd": 0.0075077,
+  "unpriced": 0
+}

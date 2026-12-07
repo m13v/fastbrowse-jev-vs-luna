@@ -1,0 +1,67 @@
+{
+  "task": "mock-compare-prices",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/compare. Open the comparison pages from /compare, find which shop sells the Burr Grinder cheaper, and tell me its name.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184002.357982,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184002-JJqwapiKlnIFjkDyPOsn",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00525435,
+      "input": 20018,
+      "output": 250,
+      "ended": 1796184003.963788
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184004.856906,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184004-XEouGVXctwDx7jcuqlV4",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0007124,
+      "input": 20484,
+      "output": 195,
+      "ended": 1796184006.0807612
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184006.504278,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184006-mRtx5Tb1jLAD94hgmhMf",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00050447,
+      "input": 20781,
+      "output": 20,
+      "ended": 1796184007.632041
+    }
+  ],
+  "wall_started": 1796183999.422496,
+  "chrome_s": 0.9481982910074294,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio\nfrom playwright.async_api import async_playwright\n\nasync def main():\n    async with async_playwright() as p:\n        browser = await p.chromium.connect_over_cdp(__import__('os').environ['CDP_URL'])\n        context = browser.contexts[0]\n        page = await context.new_page()\n        await page.goto('http://127.0.0.1:53568/compare')\n        print('URL', page.url)\n        print((await page.locator('body').inner_text())[:12000])\n        print('LINKS', await page.locator('a').evaluate_all('(els) => els.map(a => ({text:a.innerText, href:a.href}))'))\n        await browser.close()\n\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n async with async_playwright() as p:\n  browser=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); ctx=browser.contexts[0]; page=await ctx.new_page()\n  for url in ['http://127.0.0.1:53568/compare/a','http://127.0.0.1:53568/compare/b']:\n   await page.goto(url); print('\\\\n',url); print((await page.locator('body').inner_text())[:5000])\n  await browser.close()\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Clerkenwell Coffee sells the Burr Grinder cheaper at GBP 84.99.",
+  "data": null,
+  "error": null,
+  "e2e_s": 8.188598541077226,
+  "task_s": 6.162920291069895,
+  "wall_ended": 1796184008.079752,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/compare",
+    "/favicon.ico",
+    "/compare/a",
+    "/compare/b"
+  ],
+  "reported_usd": 0.00647122,
+  "unpriced": 0
+}

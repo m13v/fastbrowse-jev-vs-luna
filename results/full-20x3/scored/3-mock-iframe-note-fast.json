@@ -1,0 +1,137 @@
+{
+  "task": "mock-iframe-note",
+  "arm": "fast",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:49276/widgets. Save the note 'coffee-restock' in the note panel iframe.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189176.748677,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796189178.201321,
+      "generation": "gen-1796189176-vdvZ398xk9bJg3eHX4zi",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001065,
+      "input": 605,
+      "output": 92
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189176.75193,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796189177.591085,
+      "generation": "gen-1796189176-EzRKR5H6C9eT1to4qTpK",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 5.33e-05,
+      "input": 348,
+      "output": 37
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796189177.960309,
+      "schema": null,
+      "status": 200,
+      "ended": 1796189178.131375,
+      "generation": "gen-dec-1796189177-cgibMUGvVjqmJoMx0B2b",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000172536,
+      "input": 4108,
+      "output": 358
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189178.2073011,
+      "schema": "_FieldText",
+      "status": 200,
+      "ended": 1796189178.8830981,
+      "generation": "gen-1796189178-xDV63PFhWg3Wu0HrYn2J",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 9.67e-05,
+      "input": 857,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796189179.30932,
+      "schema": null,
+      "status": 200,
+      "ended": 1796189179.604831,
+      "generation": "gen-dec-1796189179-hGMYIWei1n55ssHdOWPH",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.00015708,
+      "input": 3740,
+      "output": 281
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796189179.6135302,
+      "schema": null,
+      "status": 200,
+      "ended": 1796189179.804943,
+      "generation": "gen-dec-1796189179-XyIQRW8nLPs87HS0bC41",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.9194e-05,
+      "input": 457,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796189180.304766,
+      "schema": null,
+      "status": 200,
+      "ended": 1796189180.498231,
+      "generation": "gen-dec-1796189180-1QlEf6gukJtSeB8OsEXt",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.00011697,
+      "input": 2785,
+      "output": 196
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796189180.5040798,
+      "schema": null,
+      "status": 200,
+      "ended": 1796189180.6811678,
+      "generation": "gen-dec-1796189180-6GBLwc24hiH5CwrXFvdV",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 4.641e-05,
+      "input": 1105,
+      "output": 39
+    }
+  ],
+  "wall_started": 1796189175.198518,
+  "chrome_s": 1.4510050828102976,
+  "decision_model": "jev-1.13",
+  "answer": "",
+  "data": null,
+  "final_url": "http://127.0.0.1:49276/widgets",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.00076869,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 1161
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 677
+    }
+  ],
+  "e2e_s": 5.492910499917343,
+  "task_s": 4.009783209068701,
+  "wall_ended": 1796189180.875419,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/widgets",
+    "/widgets/note",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.00076869,
+  "unpriced": 0
+}

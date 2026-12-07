@@ -1,0 +1,238 @@
+{
+  "task": "mock-compare-prices",
+  "arm": "fast",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/compare. Open the comparison pages from /compare, find which shop sells the Burr Grinder cheaper, and tell me its name.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186165.241524,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796186167.170788,
+      "generation": "gen-1796186165-uIymYsMOU83eSF2KJLMj",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001026,
+      "input": 616,
+      "output": 82
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186165.275815,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796186167.078193,
+      "generation": "gen-1796186165-b76aWUIAxluaC9q3jMA4",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 6.99e-05,
+      "input": 359,
+      "output": 68
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186167.6590989,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186167.8708968,
+      "generation": "gen-dec-1796186167-SL0UtaWlO65RAXT9eVuX",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000100254,
+      "input": 2387,
+      "output": 209
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186167.881351,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186168.042402,
+      "generation": "gen-dec-1796186167-Gx0CURQnZqFMredxDafT",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.974e-05,
+      "input": 470,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186168.7902138,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186169.13694,
+      "generation": "gen-dec-1796186168-1YvitK05uU9JLOFtfSM9",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.534e-05,
+      "input": 2270,
+      "output": 199
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186169.2756789,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186169.450093,
+      "generation": "gen-dec-1796186169-9c5I5arD2gJMfymYPdNr",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 3.1332e-05,
+      "input": 746,
+      "output": 60
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186169.4827142,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796186171.020023,
+      "generation": "gen-1796186169-uIH8q9kdJLV4dsxmx1K1",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.000119925,
+      "input": 2773,
+      "output": 139
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186171.057055,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186171.298697,
+      "generation": "gen-dec-1796186171-4mGews8D4MSxLzLnUZxA",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.7272e-05,
+      "input": 2316,
+      "output": 164
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186171.656675,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186171.864981,
+      "generation": "gen-dec-1796186171-MvP7iJTdyBxEDqBnuy2g",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000115794,
+      "input": 2757,
+      "output": 209
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186171.868848,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186172.065763,
+      "generation": "gen-dec-1796186171-Xjq0Mis3K4TVUux2wTEh",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.974e-05,
+      "input": 470,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186172.395193,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186172.595139,
+      "generation": "gen-dec-1796186172-MnlMiwbIF6wm5I1cGmoE",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000110922,
+      "input": 2641,
+      "output": 199
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186172.632533,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186172.8552341,
+      "generation": "gen-dec-1796186172-KzgedUa2RDgelOWR2DjJ",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 3.1332e-05,
+      "input": 746,
+      "output": 60
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186172.8644469,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796186174.800444,
+      "generation": "gen-1796186172-7iDn6lCWxyvDDZFLut3V",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.000202425,
+      "input": 2845,
+      "output": 286
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186174.80555,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186175.0350342,
+      "generation": "gen-dec-1796186174-MrzkmvlQrT61Katztr0M",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 7.1862e-05,
+      "input": 1711,
+      "output": 60
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186174.806256,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186175.0950289,
+      "generation": "gen-dec-1796186174-q7GF8rmxivHu1mtZUQWW",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 7.4046e-05,
+      "input": 1763,
+      "output": 64
+    }
+  ],
+  "wall_started": 1796186158.393802,
+  "chrome_s": 6.455399208934978,
+  "decision_model": "jev-1.13",
+  "answer": "Clerkenwell Coffee sells the Burr Grinder for less than Bermondsey Beans. [1](<http://127.0.0.1:53568/compare/a#:~:text=Clerkenwell%20Coffee%20Home%20%7C%20Shop%20%7C%20Account%20%7C%20Phone%20Burr%20Grinder%20%2D%20GBP%2084.99>) [2](<http://127.0.0.1:53568/compare/b#:~:text=Bermondsey%20Beans%20Home%20%7C%20Shop%20%7C%20Account%20%7C%20Phone%20Burr%20Grinder%20%2D%20GBP%2092.50>)",
+  "data": null,
+  "final_url": "http://127.0.0.1:53568/compare/b",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.001262484,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 867
+    },
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 1770
+    },
+    {
+      "who": "jev",
+      "op": "back",
+      "ms": 339
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 515
+    },
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 2204
+    }
+  ],
+  "e2e_s": 16.70529616693966,
+  "task_s": 9.969204416964203,
+  "wall_ended": 1796186175.269644,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/compare",
+    "/favicon.ico",
+    "/compare/a",
+    "/compare",
+    "/compare/b"
+  ],
+  "reported_usd": 0.001262484,
+  "unpriced": 0
+}

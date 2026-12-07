@@ -1,0 +1,96 @@
+{
+  "task": "mock-shadow-dom",
+  "arm": "direct",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/widgets. Confirm the reference 'REF-9988' in the shadow root form.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181560.688799,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181560-yNOYvDceb3DrwcmFFhz3",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0050971,
+      "input": 20017,
+      "output": 93,
+      "ended": 1796181561.782791
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181561.877783,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181561-yrag9AaaYnFIVhUiA6XP",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00062013,
+      "input": 20178,
+      "output": 179,
+      "ended": 1796181563.173035
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181563.757814,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181563-dsrtNsaCATXKepnHmGKJ",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0006096,
+      "input": 20412,
+      "output": 147,
+      "ended": 1796181564.8711512
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181565.2462752,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181565-xB9XTAz8v9D0AGhYtZ5x",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00068453,
+      "input": 20631,
+      "output": 221,
+      "ended": 1796181566.652844
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181567.0708742,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181567-B2KSW8MlQoMJufs9NLiR",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00050791,
+      "input": 20910,
+      "output": 25,
+      "ended": 1796181567.754842
+    }
+  ],
+  "wall_started": 1796181559.3183,
+  "chrome_s": 0.41833349992521107,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint('CDP_URL='+str(os.environ.get('CDP_URL')))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n    b=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page=b.new_page()\n    page.goto('http://127.0.0.1:53568/widgets', wait_until='domcontentloaded')\n    print('title',page.title())\n    print(page.locator('body').inner_text()[:4000])\n    print('shadow hosts',page.locator('*').evaluate_all(\\\"els => els.filter(e=>e.shadowRoot).map(e=>e.tagName.toLowerCase())\\\"))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.new_page(); page.goto('http://127.0.0.1:53568/widgets')\n print(page.locator('div').evaluate_all(\\\"els => els.filter(e=>e.shadowRoot).map(e=>e.shadowRoot.innerHTML)\\\"))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.new_page(); page.goto('http://127.0.0.1:53568/widgets')\n host=page.locator('div').filter(has=page.locator('body'))\n page.locator('div').evaluate(\\\"el => el.shadowRoot.querySelector('#ref').value = 'REF-9988'\\\")\n page.locator('div').evaluate(\\\"el => el.shadowRoot.querySelector('form').requestSubmit()\\\")\n page.wait_for_load_state('domcontentloaded')\n print('url',page.url)\n print(page.locator('body').inner_text()[:2000])\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Confirmed `REF-9988`. The fixture reported: \u201cReference 'REF-9988' confirmed.\u201d",
+  "data": null,
+  "error": null,
+  "e2e_s": 8.437652082880959,
+  "task_s": 7.43913891678676,
+  "wall_ended": 1796181568.1636841,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/widgets",
+    "/widgets/note",
+    "/favicon.ico",
+    "/widgets",
+    "/widgets/note",
+    "/widgets",
+    "/widgets/note"
+  ],
+  "reported_usd": 0.00751927,
+  "unpriced": 0
+}

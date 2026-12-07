@@ -1,0 +1,83 @@
+{
+  "task": "mock-cheapest-product",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/shop. Which product in the shop is the cheapest? Give its name and price.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182788.2082329,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182789-E2HiEiGdawy6uerubWOr",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00526585,
+      "input": 20044,
+      "output": 255,
+      "ended": 1796182790.768306
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182791.7827861,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182792-iVrWJ5GUAai3qyOHumSf",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00070292,
+      "input": 20414,
+      "output": 209,
+      "ended": 1796182793.92632
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182794.248534,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182795-wK6oVf9ImjxT7fjBuol2",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00068507,
+      "input": 20711,
+      "output": 202,
+      "ended": 1796182796.9296849
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182798.34039,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182800-85LiSOTFaMGDirtkL8PR",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00052976,
+      "input": 21083,
+      "output": 22,
+      "ended": 1796182802.8092391
+    }
+  ],
+  "wall_started": 1796182786.0731368,
+  "chrome_s": 0.4000160419382155,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio\nfrom playwright.async_api import async_playwright\n\nasync def main():\n    async with async_playwright() as p:\n        browser = await p.chromium.connect_over_cdp(__import__('os').environ['CDP_URL'])\n        pages = [pg for ctx in browser.contexts for pg in ctx.pages]\n        page = pages[0] if pages else await browser.new_page()\n        await page.goto('http://127.0.0.1:53568/shop')\n        await page.wait_for_load_state('networkidle')\n        print((await page.locator('body').inner_text())[:12000])\n        await browser.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[0]\n  print('links',await page.locator('a').all_text_contents())\n  print('buttons',await page.locator('button').all_text_contents())\n  print('selects',await page.locator('select').count())\n  await b.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[0]\n  for n in ['2','3']:\n   await page.get_by_role('link',name=n,exact=True).click()\n   await page.wait_for_load_state('networkidle')\n   print('PAGE',n, (await page.locator('body').inner_text())[:4000])\n  await b.close()\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "{\"name\":\"Paper Filters\",\"price\":4.6}",
+  "data": {
+    "name": "Paper Filters",
+    "price": 4.6
+  },
+  "error": null,
+  "e2e_s": 16.73770699999295,
+  "task_s": 15.512741290964186,
+  "wall_ended": 1796182802.926311,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/shop",
+    "/favicon.ico",
+    "/shop",
+    "/shop"
+  ],
+  "reported_usd": 0.0071836,
+  "unpriced": 0
+}

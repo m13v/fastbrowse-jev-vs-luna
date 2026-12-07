@@ -1,0 +1,92 @@
+{
+  "task": "mock-report-total",
+  "arm": "direct",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/reports. Open the orders report and tell me the total of the orders in it.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186382.9349399,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186383-PrMatn2YqtmnWh8ZyPEF",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00508235,
+      "input": 20010,
+      "output": 80,
+      "ended": 1796186383.873348
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186384.1216488,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186384-jBAOwrVV1rtzhF9oA4lX",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00068074,
+      "input": 20158,
+      "output": 243,
+      "ended": 1796186385.957286
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186386.615489,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186386-zczCWxtlH4vi3nEcn1z2",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00066395,
+      "input": 20467,
+      "output": 183,
+      "ended": 1796186388.063361
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186388.388473,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186388-HlU7bU9JLWee7C2Ec6Kk",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00066263,
+      "input": 20806,
+      "output": 168,
+      "ended": 1796186389.467785
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186389.857163,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796186389-6tTRqReBW4Mpi8QUOZTr",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00049066,
+      "input": 21042,
+      "output": 15,
+      "ended": 1796186390.923945
+    }
+  ],
+  "wall_started": 1796186381.1211572,
+  "chrome_s": 0.7088424998801202,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  print('contexts',len(b.contexts))\n  for c in b.contexts:\n   print('pages',len(c.pages))\n   for page in c.pages: print(page.url)\n  page=b.contexts[0].pages[0] if b.contexts and b.contexts[0].pages else await b.new_page()\n  await page.goto('http://127.0.0.1:53568/reports')\n  await page.wait_for_load_state('domcontentloaded')\n  print('URL',page.url)\n  print((await page.locator('body').inner_text())[:10000])\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[0]\n  for a in await page.locator('a').all(): print('A',await a.inner_text(),await a.get_attribute('href'))\n  for btn in await page.locator('button').all(): print('B',await btn.inner_text(),await btn.get_attribute('onclick'))\n  print((await page.content())[:5000])\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[0]\n  async with page.expect_download() as info: await page.get_by_role('link',name='orders report').click()\n  dl=await info.value\n  print('download',dl.suggested_filename)\n  path=await dl.path(); print(open(path).read())\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The three orders total **$139.79**.",
+  "data": null,
+  "error": null,
+  "e2e_s": 9.803087790962309,
+  "task_s": 8.523125125095248,
+  "wall_ended": 1796186391.432276,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/reports",
+    "/favicon.ico",
+    "/download/report.csv"
+  ],
+  "reported_usd": 0.00758033,
+  "unpriced": 0
+}

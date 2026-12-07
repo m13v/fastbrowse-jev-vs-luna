@@ -1,0 +1,53 @@
+{
+  "task": "mock-stock-count",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/js. How many products does this page say are in stock?",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183087.2494678,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183087-eB5Xq70l4HzrygEbwkmz",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0051576,
+      "input": 19819,
+      "output": 203,
+      "ended": 1796183089.2479281
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183090.4948852,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183091-ZP0UBZaU86SykXHMYKPL",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00047342,
+      "input": 20065,
+      "output": 15,
+      "ended": 1796183091.943459
+    }
+  ],
+  "wall_started": 1796183085.108042,
+  "chrome_s": 0.3701767500024289,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n    async with async_playwright() as p:\n        browser = await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n        page = await browser.new_page()\n        await page.goto('http://127.0.0.1:53568/js', wait_until='domcontentloaded')\n        await page.wait_for_timeout(500)\n        print((await page.locator('body').inner_text())[:5000])\n        await browser.close()\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The page says **14 products** are in stock.",
+  "data": null,
+  "error": null,
+  "e2e_s": 6.833596125012264,
+  "task_s": 6.14067841717042,
+  "wall_ended": 1796183092.064814,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/js",
+    "/api/products.json",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.0056310200000000005,
+  "unpriced": 0
+}

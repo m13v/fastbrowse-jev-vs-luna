@@ -1,0 +1,98 @@
+{
+  "task": "mock-sign-out",
+  "arm": "direct",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as grace@example.com with the saved password, then sign out and tell me you are signed out.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187031.568865,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796187031-TlaWXm79isDhOQxUAna9",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0051286,
+      "input": 20051,
+      "output": 116,
+      "ended": 1796187032.642536
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187032.89661,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796187032-kw3F5nvAgi9apWYiWO2T",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00074131,
+      "input": 20238,
+      "output": 293,
+      "ended": 1796187034.5228338
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187035.812094,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796187035-VNn5esDtDpDuX9tEe9Dr",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0008623,
+      "input": 20662,
+      "output": 351,
+      "ended": 1796187037.63182
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187040.260449,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796187040-xmVkZpLGOx6hIFOaM5n9",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00098203,
+      "input": 21295,
+      "output": 410,
+      "ended": 1796187042.383389
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187043.412477,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796187043-t6WTnLc5O94EJE1PtWZf",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00057994,
+      "input": 21829,
+      "output": 20,
+      "ended": 1796187044.286515
+    }
+  ],
+  "wall_started": 1796187023.865547,
+  "chrome_s": 2.0551099579315633,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint('CDP_URL=' + os.environ.get('CDP_URL',''))\nprint('FIXTURE_VALUE=' + ('<present>' if os.environ.get('FIXTURE_VALUE') else '<missing>'))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n    async with async_playwright() as p:\n        browser = await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n        context = browser.contexts[0] if browser.contexts else await browser.new_context()\n        page = await context.new_page()\n        await page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n        print('URL', page.url)\n        print('TITLE', await page.title())\n        print((await page.locator('body').inner_text())[:5000])\n        print('INPUTS', await page.locator('input').evaluate_all(\\\"els => els.map(e => ({type:e.type, name:e.name, placeholder:e.placeholder, aria:e.getAttribute('aria-label')}))\\\"))\n        await browser.close()\n\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n    async with async_playwright() as p:\n        browser = await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n        context = browser.contexts[0] if browser.contexts else await browser.new_context()\n        page = await context.new_page()\n        await page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n        await page.locator('input[name=email]').fill('grace@example.com')\n        await page.locator('input[name=password]').fill(os.environ['FIXTURE_VALUE'])\n        await page.get_by_role('button', name='Sign in').click()\n        await page.wait_for_load_state('domcontentloaded')\n        await page.wait_for_timeout(300)\n        print('AFTER_LOGIN_URL', page.url)\n        print('AFTER_LOGIN_BODY', (await page.locator('body').inner_text())[:3000])\n        print('BUTTONS', await page.get_by_role('button').all_text_contents())\n        print('LINKS', await page.locator('a').evaluate_all(\\\"els => els.map(e => ({text:e.innerText, href:e.href}))\\\"))\n        await browser.close()\n\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\n\nasync def main():\n    async with async_playwright() as p:\n        browser = await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n        context = browser.contexts[0] if browser.contexts else await browser.new_context()\n        page = await context.new_page()\n        await page.goto('http://127.0.0.1:53568/account', wait_until='domcontentloaded')\n        if 'Sign out' not in await page.locator('body').inner_text():\n            raise RuntimeError('Account session was not present before sign out')\n        await page.get_by_role('link', name='Sign out').click()\n        await page.wait_for_load_state('domcontentloaded')\n        await page.wait_for_timeout(250)\n        print('AFTER_SIGNOUT_URL', page.url)\n        print('AFTER_SIGNOUT_BODY', (await page.locator('body').inner_text())[:2000])\n        await page.goto('http://127.0.0.1:53568/account', wait_until='domcontentloaded')\n        print('ACCOUNT_REVISIT_URL', page.url)\n        print('ACCOUNT_REVISIT_BODY', (await page.locator('body').inner_text())[:2000])\n        await browser.close()\n\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Signed out. I verified that revisiting the account page redirects to sign-in.",
+  "data": null,
+  "error": null,
+  "e2e_s": 20.42010649992153,
+  "task_s": 14.515203583054245,
+  "wall_ended": 1796187044.5352361,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/login",
+    "/account",
+    "/account",
+    "/logout",
+    "/",
+    "/account",
+    "/login"
+  ],
+  "reported_usd": 0.00829418,
+  "unpriced": 0
+}

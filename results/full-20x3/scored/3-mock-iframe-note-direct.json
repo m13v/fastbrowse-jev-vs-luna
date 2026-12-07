@@ -1,0 +1,116 @@
+{
+  "task": "mock-iframe-note",
+  "arm": "direct",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:49276/widgets. Save the note 'coffee-restock' in the note panel iframe.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189089.5594509,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796189089-GnogBdeWa3uYUjF824Vm",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0050936,
+      "input": 20043,
+      "output": 83,
+      "ended": 1796189090.650593
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189091.049703,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796189091-scAORBZZyiGcEKBsZk4P",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0004729,
+      "input": 20185,
+      "output": 36,
+      "ended": 1796189092.093496
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189092.11957,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796189092-DNjAANSbEee1Bq1JUMrM",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00063124,
+      "input": 20245,
+      "output": 212,
+      "ended": 1796189093.540958
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189096.0639281,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796189096-ZbyxswYu1eW0V3ffOF6i",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00066044,
+      "input": 20561,
+      "output": 176,
+      "ended": 1796189097.344047
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189099.143094,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796189099-WaxeSzNLoDdetw3Pt1f8",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00065726,
+      "input": 20839,
+      "output": 176,
+      "ended": 1796189100.403286
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189110.5534348,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796189110-keeoat09CHZpHtgpyy16",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00067407,
+      "input": 21038,
+      "output": 207,
+      "ended": 1796189112.044724
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796189113.183167,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796189113-jFCS2YKbT5tmakmb7XRT",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00052805,
+      "input": 21353,
+      "output": 28,
+      "ended": 1796189113.903106
+    }
+  ],
+  "wall_started": 1796189081.0586681,
+  "chrome_s": 1.6906547080725431,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    b=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    ctx=b.contexts[0]\n    page=ctx.new_page()\n    page.goto('http://127.0.0.1:49276/widgets')\n    page.wait_for_timeout(500)\n    print('url',page.url)\n    print('title',page.title())\n    print(page.locator('body').inner_text()[:5000])\n    print('frames',[(f.url, f.name) for f in page.frames])\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[-1]\n f=page.frame(name='note-panel')\n print(f.locator('body').inner_text())\n print(f.locator('input,textarea,button').evaluate_all('(es)=>es.map(e=>({tag:e.tagName,type:e.type,placeholder:e.placeholder,text:e.innerText,value:e.value,aria:e.getAttribute(\\\"aria-label\\\")}))'))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); print('pages',len(b.contexts[0].pages))\n for page in b.contexts[0].pages:\n  print(page.url, [(f.url, f.name) for f in page.frames])\n  for f in page.frames:\n   if f.name=='note-panel': print('body=',repr(f.locator('body').inner_text(timeout=3000)))\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Saved `coffee-restock` in the note panel iframe. The panel confirms: \u201cSaved 'coffee-restock'.\u201d",
+  "data": null,
+  "error": null,
+  "e2e_s": 32.857167416019365,
+  "task_s": 25.2617357079871,
+  "wall_ended": 1796189114.41093,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/widgets",
+    "/widgets/note",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.008717560000000001,
+  "unpriced": 0
+}

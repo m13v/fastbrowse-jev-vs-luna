@@ -1,0 +1,132 @@
+{
+  "task": "mock-sign-in-code-given",
+  "arm": "direct",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as ada@example.com with the saved password. If it asks for a code, use 587373. Then tell me the reference of the first order on your orders page.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179759.103189,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179759-b7s1MfJDx94oDT0mtMJL",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00508185,
+      "input": 19872,
+      "output": 114,
+      "ended": 1796179760.194473
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179760.3194509,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179760-tUsdLXOwPPoTBoauT4lz",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00073273,
+      "input": 20059,
+      "output": 288,
+      "ended": 1796179762.010324
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179762.391684,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179762-hWl3wD3aFJRU8S4WH8ng",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00081247,
+      "input": 20474,
+      "output": 307,
+      "ended": 1796179763.9507048
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179764.891947,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179764-7BoopELAaD123WOC0Esh",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00074752,
+      "input": 20912,
+      "output": 228,
+      "ended": 1796179766.297028
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179776.364236,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179776-v0c4LNEpQkdqmxjz7zc8",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00074753,
+      "input": 21163,
+      "output": 266,
+      "ended": 1796179778.059884
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179778.3855739,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179778-XC6fXJAWAL3HwW37NKN3",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0007508,
+      "input": 21543,
+      "output": 232,
+      "ended": 1796179779.9228811
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179780.243685,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179780-3FMkFdhCsaO0riRjvkQk",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00069165,
+      "input": 21844,
+      "output": 185,
+      "ended": 1796179781.641662
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179781.9760342,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179782-0je8bUfta8M5DFtpKV02",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00052417,
+      "input": 22127,
+      "output": 16,
+      "ended": 1796179782.633127
+    }
+  ],
+  "wall_started": 1796179757.7492201,
+  "chrome_s": 0.3870029579848051,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint('CDP_URL='+os.environ.get('CDP_URL',''))\nprint('FIXTURE_VALUE_SET='+str(bool(os.environ.get('FIXTURE_VALUE'))))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n  async with async_playwright() as p:\n    browser=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    ctx=browser.contexts[0]\n    page=await ctx.new_page()\n    await page.goto('http://127.0.0.1:53568/login')\n    await page.wait_for_load_state('domcontentloaded')\n    print('URL',page.url)\n    print((await page.locator('body').inner_text())[:5000])\n    print('INPUTS',await page.locator('input').evaluate_all(\\\"els=>els.map(e=>({type:e.type,name:e.name,placeholder:e.placeholder,aria:e.getAttribute('aria-label')}))\\\"))\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n  async with async_playwright() as p:\n    browser=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page=await browser.contexts[0].new_page()\n    await page.goto('http://127.0.0.1:53568/login')\n    await page.locator('input[name=email]').fill('ada@example.com')\n    await page.locator('input[name=password]').fill(os.environ['FIXTURE_VALUE'])\n    await page.get_by_role('button',name='Sign in').click()\n    await page.wait_for_load_state('domcontentloaded')\n    await page.wait_for_timeout(500)\n    print('URL',page.url)\n    print((await page.locator('body').inner_text())[:5000])\n    print('INPUTS',await page.locator('input').evaluate_all(\\\"els=>els.map(e=>({type:e.type,name:e.name,placeholder:e.placeholder,aria:e.getAttribute('aria-label')}))\\\"))\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio,os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  print('contexts',len(b.contexts))\n  for c in b.contexts:\n   for pg in c.pages:\n    print('PAGE',pg.url)\n    try: print((await pg.locator('body').inner_text(timeout=3000))[:3000])\n    except Exception as e: print('readerr',str(e)[:200])\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio,os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); pg=b.contexts[0].pages[0]\n  await pg.locator('input[name=code]').fill('587373')\n  await pg.get_by_role('button',name='Continue').click()\n  try: await pg.wait_for_url(lambda u:'/login' not in u,timeout=5000)\n  except: pass\n  print('URL',pg.url)\n  print((await pg.locator('body').inner_text())[:4000])\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio,os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); pg=b.contexts[0].pages[0]\n  await pg.get_by_role('link',name='Your orders').click()\n  await pg.wait_for_load_state('domcontentloaded')\n  print('URL',pg.url)\n  print((await pg.locator('body').inner_text())[:5000])\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The first order reference is **A-1001**.",
+  "data": null,
+  "error": null,
+  "e2e_s": 24.884660750161856,
+  "task_s": 23.794472750043496,
+  "wall_ended": 1796179783.049116,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/login",
+    "/account",
+    "/account/orders"
+  ],
+  "reported_usd": 0.01008872,
+  "unpriced": 0
+}

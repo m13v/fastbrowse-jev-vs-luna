@@ -1,0 +1,149 @@
+{
+  "task": "mock-shadow-dom",
+  "arm": "fast",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/widgets. Confirm the reference 'REF-9988' in the shadow root form.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183517.4228852,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796183518.933563,
+      "generation": "gen-1796183517-q9k9NYvnLGh1B87CxsIP",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001141,
+      "input": 606,
+      "output": 107
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183517.423307,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796183518.177386,
+      "generation": "gen-1796183517-KPoNIu6FTyMy5LSQhHqN",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 5.29e-05,
+      "input": 349,
+      "output": 36
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183518.4376051,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183518.620049,
+      "generation": "gen-dec-1796183518-vClxEjtOg5t7kXkzOvxv",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000172662,
+      "input": 4111,
+      "output": 358
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183518.939009,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183519.133035,
+      "generation": "gen-dec-1796183518-GJZdDSX1R0PSOA8ujXW9",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000154266,
+      "input": 3673,
+      "output": 281
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183519.134631,
+      "schema": "_FieldText",
+      "status": 200,
+      "ended": 1796183519.916953,
+      "generation": "gen-1796183519-DkIIeRrgwb1RmcVUGw8M",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 9.61e-05,
+      "input": 846,
+      "output": 23
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183520.435916,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183520.6219351,
+      "generation": "gen-dec-1796183520-AfOoMJXjQLpl8BVnN0Cg",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000158088,
+      "input": 3764,
+      "output": 281
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183520.623235,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183520.7637959,
+      "generation": "gen-dec-1796183520-GdRkyu28loKhAZV4t0PC",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.932e-05,
+      "input": 460,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183521.078219,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183521.225281,
+      "generation": "gen-dec-1796183521-x9AuLccf2lAxBUEmHDTT",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 8.5176e-05,
+      "input": 2028,
+      "output": 156
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796183521.2272599,
+      "schema": null,
+      "status": 200,
+      "ended": 1796183521.372108,
+      "generation": "gen-dec-1796183521-PJPwaQBoHeK3F0gpnS74",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 3.7926e-05,
+      "input": 903,
+      "output": 39
+    }
+  ],
+  "wall_started": 1796183516.895301,
+  "chrome_s": 0.5072593339718878,
+  "decision_model": "jev-1.13",
+  "answer": "",
+  "data": null,
+  "final_url": "http://127.0.0.1:53568/widgets/shadow",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.000890538,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 1296
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 450
+    }
+  ],
+  "e2e_s": 4.479744334006682,
+  "task_s": 3.96614154195413,
+  "wall_ended": 1796183521.5474088,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/widgets",
+    "/widgets/note",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.000890538,
+  "unpriced": 0
+}

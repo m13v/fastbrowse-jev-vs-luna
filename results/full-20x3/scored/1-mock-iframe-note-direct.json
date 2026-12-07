@@ -1,0 +1,92 @@
+{
+  "task": "mock-iframe-note",
+  "arm": "direct",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/widgets. Save the note 'coffee-restock' in the note panel iframe.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181362.021609,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181362-LKa8TIl377dnLu3nAEJj",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00508385,
+      "input": 20008,
+      "output": 82,
+      "ended": 1796181363.8208609
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181363.9334452,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181364-a3H078dMpFCIBdTjSenx",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0006397,
+      "input": 20148,
+      "output": 204,
+      "ended": 1796181365.5115871
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181366.095511,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181366-Nv8CnVztxivxgJJ6632W",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00067925,
+      "input": 20435,
+      "output": 204,
+      "ended": 1796181367.609146
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181367.967078,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181368-1nQQVMNFe7fpqt7Dd3WA",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00066899,
+      "input": 20758,
+      "output": 179,
+      "ended": 1796181369.2054772
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181369.751647,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181369-ZgKnI4NRdWk3lV68X8xl",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00048745,
+      "input": 20977,
+      "output": 17,
+      "ended": 1796181370.33841
+    }
+  ],
+  "wall_started": 1796181360.512712,
+  "chrome_s": 0.38601416698656976,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  ctx=b.contexts[0]\n  page=await ctx.new_page()\n  await page.goto('http://127.0.0.1:53568/widgets')\n  print('title',await page.title())\n  print((await page.locator('body').inner_text())[:4000])\n  print('frames',[(f.url) for f in page.frames])\n  await page.screenshot(path='/tmp/widgets.png')\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[-1]\n  f=page.frames[1]\n  print('url',f.url,'body',await f.locator('body').inner_text())\n  print('inputs',await f.locator('input,textarea,button').evaluate_all('(els)=>els.map(e=>({tag:e.tagName,type:e.type,placeholder:e.placeholder,text:e.innerText,value:e.value,aria:e.getAttribute(\\\"aria-label\\\")}))'))\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[-1]; f=page.frames[1]\n  await f.locator('input').fill('coffee-restock')\n  await f.get_by_role('button',name='Save note').click()\n  await page.wait_for_timeout(150)\n  print(await f.locator('body').inner_text())\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Saved the note `coffee-restock` in the note panel.",
+  "data": null,
+  "error": null,
+  "e2e_s": 9.825542624806985,
+  "task_s": 8.807485125027597,
+  "wall_ended": 1796181370.83663,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/widgets",
+    "/widgets/note",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.00755924,
+  "unpriced": 0
+}

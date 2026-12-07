@@ -1,0 +1,149 @@
+{
+  "task": "mock-report-total",
+  "arm": "fast",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/reports. Open the orders report and tell me the total of the orders in it.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184213.998531,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796184215.913016,
+      "generation": "gen-1796184214-bZCZjVI9g9pViWEZJZbI",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001383,
+      "input": 608,
+      "output": 155
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184213.9989052,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796184215.5622752,
+      "generation": "gen-1796184214-vQSo8O0MCrvXCt5tGWcu",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001176,
+      "input": 351,
+      "output": 165
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796184215.809941,
+      "schema": null,
+      "status": 200,
+      "ended": 1796184216.014206,
+      "generation": "gen-dec-1796184215-z1lL95D5i6qpGOTZie7G",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.3198e-05,
+      "input": 2219,
+      "output": 200
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796184216.015184,
+      "schema": null,
+      "status": 200,
+      "ended": 1796184216.2099059,
+      "generation": "gen-dec-1796184216-G2Bzt5HWl5jGriWHbD84",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.932e-05,
+      "input": 460,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796184216.4892328,
+      "schema": null,
+      "status": 200,
+      "ended": 1796184216.7321222,
+      "generation": "gen-dec-1796184216-rKYLmf3ott7YN3T5KktC",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.2442e-05,
+      "input": 2201,
+      "output": 166
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796184216.7395341,
+      "schema": null,
+      "status": 200,
+      "ended": 1796184216.892778,
+      "generation": "gen-dec-1796184216-z4ZkeZmJd6dQazXls2rb",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 5.2248e-05,
+      "input": 1244,
+      "output": 93
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184216.897705,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796184218.6998231,
+      "generation": "gen-1796184216-8tq6Q18xY3zNne30RDCb",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001795,
+      "input": 2794,
+      "output": 261
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796184218.702192,
+      "schema": null,
+      "status": 200,
+      "ended": 1796184218.864483,
+      "generation": "gen-dec-1796184218-Ud6qFSllRp70xUNXfpxP",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 5.8674e-05,
+      "input": 1397,
+      "output": 60
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796184218.702729,
+      "schema": null,
+      "status": 200,
+      "ended": 1796184218.8889432,
+      "generation": "gen-dec-1796184218-k3OPh3X55Oz7vtmyHwDO",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 5.418e-05,
+      "input": 1290,
+      "output": 64
+    }
+  ],
+  "wall_started": 1796184213.592543,
+  "chrome_s": 0.38988316617906094,
+  "decision_model": "jev-1.13",
+  "answer": "The total value of the orders is 139.79. [1](<http://127.0.0.1:53568/download/report.csv#:~:text=reference%2Citem%2Ctotal%20A%2D1001%2CBlue%20Kettle%2C34.50%20A%2D1002%2CBurr%20Grinder%2C89.99%20A%2D1003%2CServing%20Jug%2C15.30>)",
+  "data": null,
+  "final_url": "http://127.0.0.1:53568/reports",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.000805462,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 470
+    },
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 1967
+    }
+  ],
+  "e2e_s": 5.299379458185285,
+  "task_s": 4.904133083065972,
+  "wall_ended": 1796184219.007738,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/reports",
+    "/favicon.ico",
+    "/download/report.csv"
+  ],
+  "reported_usd": 0.000805462,
+  "unpriced": 0
+}

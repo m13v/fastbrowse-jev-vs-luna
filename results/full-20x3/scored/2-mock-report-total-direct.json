@@ -1,0 +1,106 @@
+{
+  "task": "mock-report-total",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/reports. Open the orders report and tell me the total of the orders in it.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184280.41683,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184280-U3pnkBDptAGNsWMXGDCD",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00507635,
+      "input": 20018,
+      "output": 72,
+      "ended": 1796184281.279318
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184281.488651,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184281-dFaKAGASgJgOGcoDq7Hq",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0006234,
+      "input": 20152,
+      "output": 189,
+      "ended": 1796184282.658535
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184283.220479,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184283-RqQGHGsPLVe5P28sgzBG",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00061933,
+      "input": 20407,
+      "output": 152,
+      "ended": 1796184284.75388
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184284.776881,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184284-ALVHMS2gihdW5e2Ktnag",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00062443,
+      "input": 20586,
+      "output": 171,
+      "ended": 1796184286.196835
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184287.0024881,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184287-9zFr7GLXGVsIX9SwQ9bX",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00066951,
+      "input": 20891,
+      "output": 181,
+      "ended": 1796184289.267402
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796184289.583062,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796184289-7FrQLb3hGJKtB58lyWEy",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00051261,
+      "input": 21140,
+      "output": 32,
+      "ended": 1796184290.4141529
+    }
+  ],
+  "wall_started": 1796184278.9036531,
+  "chrome_s": 0.43280045804567635,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n contexts=b.contexts\n print('contexts',len(contexts))\n for c in contexts:\n  print('pages',len(c.pages))\n  for pg in c.pages: print(pg.url, pg.title())\n page=contexts[0].new_page()\n page.goto('http://127.0.0.1:53568/reports')\n page.wait_for_load_state('domcontentloaded')\n print('URL',page.url)\n print(page.locator('body').inner_text())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[-1]\n print(page.locator('body').inner_text())\n print('links',[(a.inner_text(),a.get_attribute('href')) for a in page.locator('a').all()])\n print('buttons',[(x.inner_text(),x.get_attribute('href')) for x in page.locator('button').all()])\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[-1]\n page.goto('http://127.0.0.1:53568/reports'); page.wait_for_timeout(500)\n print(page.locator('body').inner_text())\n print(page.locator('html').inner_html()[:6000])\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[-1]\n with page.expect_download() as dlinfo:\n  page.get_by_role('link',name='orders report').click()\n d=dlinfo.value\n print('download',d.suggested_filename)\n path='/tmp/orders-report.csv'; d.save_as(path)\n print(open(path).read())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The orders total **$139.79**.",
+  "data": null,
+  "error": null,
+  "e2e_s": 11.507566707907245,
+  "task_s": 10.542380499886349,
+  "wall_ended": 1796184290.656181,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/reports",
+    "/favicon.ico",
+    "/reports",
+    "/download/report.csv"
+  ],
+  "reported_usd": 0.00812563,
+  "unpriced": 0
+}

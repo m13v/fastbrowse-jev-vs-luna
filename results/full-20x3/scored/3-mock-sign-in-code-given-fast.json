@@ -1,0 +1,307 @@
+{
+  "task": "mock-sign-in-code-given",
+  "arm": "fast",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as ada@example.com with the saved password. If it asks for a code, use 587373. Then tell me the reference of the first order on your orders page.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186839.204097,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796186840.607658,
+      "generation": "gen-1796186839-SiEgxkfC17XEZbTXtycQ",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001288,
+      "input": 628,
+      "output": 132
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186839.206172,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796186840.0312629,
+      "generation": "gen-1796186839-5c5Eh8yYPcBl1qZvYcxq",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 4.31e-05,
+      "input": 371,
+      "output": 12
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186841.235683,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186841.4420831,
+      "generation": "gen-dec-1796186841-S0xLztPEYJmf9DA26sGm",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000139566,
+      "input": 3323,
+      "output": 285
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186841.50301,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186841.794338,
+      "generation": "gen-dec-1796186841-hqNDh9bNKZ28xwiIcMec",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 3.1206e-05,
+      "input": 743,
+      "output": 34
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186841.800294,
+      "schema": "_FieldText",
+      "status": 200,
+      "ended": 1796186842.4618828,
+      "generation": "gen-1796186841-w6bRUgYU1FZrBHILvsgB",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 9.77e-05,
+      "input": 867,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186843.0690088,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186843.390281,
+      "generation": "gen-dec-1796186843-68nww8Pf1RiMpRD4Ap2D",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000139272,
+      "input": 3316,
+      "output": 267
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186846.1483579,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186846.940765,
+      "generation": "gen-dec-1796186846-mWHxTJNxCUV1w3KdlzIx",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000144522,
+      "input": 3441,
+      "output": 267
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186847.056482,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186847.341808,
+      "generation": "gen-dec-1796186847-51lJCEZVcGKJ7GaEpz76",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 2.037e-05,
+      "input": 485,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186854.13534,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186854.567005,
+      "generation": "gen-dec-1796186854-8FXx3awd3vAVSEfPblpw",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000111888,
+      "input": 2664,
+      "output": 213
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186854.606712,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186854.925568,
+      "generation": "gen-dec-1796186854-DmWIjeWEgh5w3Wb7XK8x",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 3.0534e-05,
+      "input": 727,
+      "output": 34
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186854.9571068,
+      "schema": "_FieldText",
+      "status": 200,
+      "ended": 1796186855.749248,
+      "generation": "gen-1796186854-c3COnhbL76GGMR7rFSqC",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.000146675,
+      "input": 1090,
+      "output": 21
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186856.180833,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186856.5112908,
+      "generation": "gen-dec-1796186856-Fx5Rf5cE5LZHgDeCPXX9",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000112098,
+      "input": 2669,
+      "output": 195
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186856.5165281,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186856.752003,
+      "generation": "gen-dec-1796186856-gJ84ds3uICFL9gCZ9H1X",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 2.0412e-05,
+      "input": 486,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186857.614145,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186857.91856,
+      "generation": "gen-dec-1796186857-vXi9C52gP7vGSswlxql3",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000124908,
+      "input": 2974,
+      "output": 217
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186857.9262872,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186858.143305,
+      "generation": "gen-dec-1796186857-wSeOWLfO7HhebDakxHIE",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 2.037e-05,
+      "input": 485,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186858.474695,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186858.72862,
+      "generation": "gen-dec-1796186858-zhsiTT3UlDa1tRmAxtgg",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.00011256,
+      "input": 2680,
+      "output": 182
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796186858.7683399,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796186860.1167202,
+      "generation": "gen-1796186858-oosvNp2P0q7TGwJ9YvFo",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.000117175,
+      "input": 2875,
+      "output": 108
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186860.146142,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186860.4245079,
+      "generation": "gen-dec-1796186860-TH9o0AmL7nG4UzH9AaAR",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.00010416,
+      "input": 2480,
+      "output": 121
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186860.429227,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186860.6801789,
+      "generation": "gen-dec-1796186860-8iaP3YUbJt91ZEXJdkti",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 7.0476e-05,
+      "input": 1678,
+      "output": 79
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796186860.429833,
+      "schema": null,
+      "status": 200,
+      "ended": 1796186860.714518,
+      "generation": "gen-dec-1796186860-L3mI7LwFkO7MLjrOBhpU",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 4.662e-05,
+      "input": 1110,
+      "output": 64
+    }
+  ],
+  "wall_started": 1796186830.960695,
+  "chrome_s": 8.044007958145812,
+  "decision_model": "jev-1.13",
+  "answer": "The reference of the first order is A-1001. [1](<http://127.0.0.1:53568/account/orders#:~:text=%7C%20Reference%20%7C%20Item%20%7C%20Total%20%7C%20%7C%20%2D%2D%2D%20%7C%20%2D%2D%2D%20%7C%20%2D%2D%2D%20%7C%20%7C%20A%2D1001%20%7C%20Blue%20Kettle%20%7C%20GBP%2034.50%20%7C>)",
+  "data": null,
+  "final_url": "http://127.0.0.1:53568/account/orders",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.001762412,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 1587
+    },
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 2673
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 6781
+    },
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 1561
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 1046
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 536
+    },
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 1396
+    }
+  ],
+  "e2e_s": 29.758624667068943,
+  "task_s": 21.687217541970313,
+  "wall_ended": 1796186860.8630242,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/account",
+    "/account/orders"
+  ],
+  "reported_usd": 0.001762412,
+  "unpriced": 0
+}

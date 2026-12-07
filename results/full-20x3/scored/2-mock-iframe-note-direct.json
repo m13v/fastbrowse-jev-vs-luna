@@ -1,0 +1,91 @@
+{
+  "task": "mock-iframe-note",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/widgets. Save the note 'coffee-restock' in the note panel iframe.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183376.1203961,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183376-48HK6gtXuvnC9EWYBlXc",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00502585,
+      "input": 19860,
+      "output": 61,
+      "ended": 1796183377.298244
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183377.343526,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183377-S2CrA9ymLH0oI0q70shL",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00050099,
+      "input": 19945,
+      "output": 82,
+      "ended": 1796183378.229005
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183378.3151941,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183378-fiXSLoTAkHmh9VThBm18",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00071269,
+      "input": 20090,
+      "output": 277,
+      "ended": 1796183380.276636
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183381.4584808,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183381-zusRNULQpJ49u0isDdzd",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00078359,
+      "input": 20519,
+      "output": 274,
+      "ended": 1796183383.067057
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183383.880762,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183383-3bqY3TOsB8f2ZlanRhKs",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00052617,
+      "input": 20908,
+      "output": 18,
+      "ended": 1796183384.508585
+    }
+  ],
+  "wall_started": 1796183375.038412,
+  "chrome_s": 0.38145658397115767,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL'))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  print('contexts',len(b.contexts))\n  for c in b.contexts:\n   for page in c.pages:\n    print('PAGE',page.url)\n  page=b.contexts[0].pages[0] if b.contexts and b.contexts[0].pages else await b.new_page()\n  await page.goto('http://127.0.0.1:53568/widgets')\n  await page.wait_for_timeout(800)\n  print('URL',page.url)\n  print((await page.locator('body').inner_text())[:5000])\n  print('FRAMES',[(f.url, (await f.locator('body').inner_text())[:1200] if await f.locator('body').count() else '') for f in page.frames])\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  page=b.contexts[0].pages[0]\n  f=page.frame(url='http://127.0.0.1:53568/widgets/note')\n  print('inputs',await f.locator('input,textarea,button').evaluate_all('(es)=>es.map(e=>({tag:e.tagName,type:e.type,name:e.name,id:e.id,placeholder:e.placeholder,text:e.innerText,value:e.value}))'))\n  await f.locator('input,textarea').first.fill('coffee-restock')\n  await f.get_by_role('button',name='Save note').click()\n  await page.wait_for_timeout(500)\n  print((await f.locator('body').inner_text()))\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Saved the note `coffee-restock` in the note panel iframe.",
+  "data": null,
+  "error": null,
+  "e2e_s": 9.471942374948412,
+  "task_s": 8.586354166036472,
+  "wall_ended": 1796183384.948357,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/widgets",
+    "/widgets/note",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.00754929,
+  "unpriced": 0
+}

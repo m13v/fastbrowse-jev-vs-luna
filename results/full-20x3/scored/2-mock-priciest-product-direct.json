@@ -1,0 +1,80 @@
+{
+  "task": "mock-priciest-product",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/shop. Which product in the shop is the most expensive? Give its name and price.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182862.0107021,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182862-lY6qMBtDlmizIZV1pbWR",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00503985,
+      "input": 19848,
+      "output": 78,
+      "ended": 1796182863.1670358
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182863.37209,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182864-Azi4uZ74LvfeXvNNdG7p",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00061525,
+      "input": 19987,
+      "output": 183,
+      "ended": 1796182865.574914
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182865.849174,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182866-gFdc8zzpOBoWS7tLMwfn",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00066578,
+      "input": 20285,
+      "output": 191,
+      "ended": 1796182867.443464
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182868.374804,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182869-f2TBP5OBTOzwJpLbk2yI",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00051849,
+      "input": 20646,
+      "output": 22,
+      "ended": 1796182870.180415
+    }
+  ],
+  "wall_started": 1796182860.3469539,
+  "chrome_s": 0.3728074999526143,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  pages=b.contexts[0].pages\n  page=pages[0] if pages else await b.contexts[0].new_page()\n  await page.goto('http://127.0.0.1:53568/shop')\n  await page.wait_for_load_state('domcontentloaded')\n  print((await page.locator('body').inner_text())[:12000])\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].pages[0]\n  for n in ['2','3']:\n   await page.get_by_role('link',name=n,exact=True).click()\n   await page.wait_for_timeout(250)\n   print('PAGE',n, (await page.locator('body').inner_text())[:4000])\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Drum Roaster is the most expensive product at **GBP 210.00**.",
+  "data": null,
+  "error": null,
+  "e2e_s": 9.829770165961236,
+  "task_s": 9.146819665795192,
+  "wall_ended": 1796182870.451061,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/shop",
+    "/favicon.ico",
+    "/shop",
+    "/shop"
+  ],
+  "reported_usd": 0.00683937,
+  "unpriced": 0
+}

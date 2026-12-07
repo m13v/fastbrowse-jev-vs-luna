@@ -1,0 +1,202 @@
+{
+  "task": "mock-sign-out",
+  "arm": "fast",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as grace@example.com with the saved password, then sign out and tell me you are signed out.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187143.451094,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796187145.360401,
+      "generation": "gen-1796187143-ZPm9VPFPwffZUzqlHcmv",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001233,
+      "input": 613,
+      "output": 124
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187143.478251,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796187145.082577,
+      "generation": "gen-1796187143-CMEUCWWzpUshN8QyUH53",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 4.16e-05,
+      "input": 356,
+      "output": 12
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796187146.789302,
+      "schema": null,
+      "status": 200,
+      "ended": 1796187147.0807638,
+      "generation": "gen-dec-1796187146-0Q63EZeC8tsx9thh3Foh",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000139356,
+      "input": 3318,
+      "output": 285
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796187147.2022789,
+      "schema": null,
+      "status": 200,
+      "ended": 1796187147.421613,
+      "generation": "gen-dec-1796187147-2GAc1Hs5D6gt5Po1vO0V",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 3.0408e-05,
+      "input": 724,
+      "output": 34
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187147.467736,
+      "schema": "_FieldText",
+      "status": 200,
+      "ended": 1796187148.4243672,
+      "generation": "gen-1796187147-B5IiUTfiq808kviQEyFc",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 9.5e-05,
+      "input": 835,
+      "output": 23
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796187150.330723,
+      "schema": null,
+      "status": 200,
+      "ended": 1796187150.590792,
+      "generation": "gen-dec-1796187150-kLiJgkWJyPR5dKNSTBh0",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000139272,
+      "input": 3316,
+      "output": 267
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796187151.379631,
+      "schema": null,
+      "status": 200,
+      "ended": 1796187151.595447,
+      "generation": "gen-dec-1796187151-VOWszOt2P12hWZOwrROo",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000144732,
+      "input": 3446,
+      "output": 267
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796187151.610615,
+      "schema": null,
+      "status": 200,
+      "ended": 1796187151.819419,
+      "generation": "gen-dec-1796187151-YEndbR4tbX90iOp2oiFw",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.9572e-05,
+      "input": 466,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796187152.9793549,
+      "schema": null,
+      "status": 200,
+      "ended": 1796187153.1922078,
+      "generation": "gen-dec-1796187153-Oaj3Ema8TelGecWRYFk5",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000117894,
+      "input": 2807,
+      "output": 217
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796187153.246811,
+      "schema": null,
+      "status": 200,
+      "ended": 1796187153.5763452,
+      "generation": "gen-dec-1796187153-w5VQ0OrfSsvhmUcqc3eE",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.9572e-05,
+      "input": 466,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796187156.05013,
+      "schema": null,
+      "status": 200,
+      "ended": 1796187156.33567,
+      "generation": "gen-dec-1796187156-Mki9eYXayyXtipYUnsV7",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000112896,
+      "input": 2688,
+      "output": 199
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796187156.931103,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796187158.0389068,
+      "generation": "gen-1796187157-yfWxbeEU11d91DKiGVpV",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 9.4925e-05,
+      "input": 2773,
+      "output": 89
+    }
+  ],
+  "wall_started": 1796187106.120773,
+  "chrome_s": 36.618606250034645,
+  "decision_model": "jev-1.13",
+  "answer": "",
+  "data": null,
+  "final_url": "http://127.0.0.1:53568/",
+  "status": "error",
+  "error": "Runtime.evaluate failed (ConnectionClosedError)",
+  "sdk_cost": 0.001078527,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 3109
+    },
+    {
+      "who": "jev",
+      "op": "fill",
+      "ms": 645
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 1306
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 2670
+    },
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 1423
+    }
+  ],
+  "e2e_s": 51.96289775008336,
+  "task_s": 15.106441834010184,
+  "wall_ended": 1796187158.1725771,
+  "reason": "Runtime.evaluate failed (ConnectionClosedError)",
+  "passed": false,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/account",
+    "/logout",
+    "/"
+  ],
+  "reported_usd": 0.001078527,
+  "unpriced": 0
+}

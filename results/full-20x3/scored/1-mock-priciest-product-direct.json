@@ -1,0 +1,92 @@
+{
+  "task": "mock-priciest-product",
+  "arm": "direct",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/shop. Which product in the shop is the most expensive? Give its name and price.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180987.815381,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180987-4N71i9mkpUAlC4NuuASM",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00505935,
+      "input": 20002,
+      "output": 59,
+      "ended": 1796180988.6555252
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180988.719452,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180988-LICzUXg38Xi7nGaJr58C",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00062433,
+      "input": 20085,
+      "output": 203,
+      "ended": 1796180990.126379
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180992.288565,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180992-Clu7ssK7ypLsn2THbodp",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00069899,
+      "input": 20460,
+      "output": 203,
+      "ended": 1796180993.799063
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180994.146338,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180994-22BgmrTc2Y4A5X3MHGZ9",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00066924,
+      "input": 20934,
+      "output": 141,
+      "ended": 1796180995.1933692
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180995.4858692,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180995-l9Z894F3bNBl19gQPmjf",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00050922,
+      "input": 21190,
+      "output": 26,
+      "ended": 1796180996.612979
+    }
+  ],
+  "wall_started": 1796180986.288356,
+  "chrome_s": 0.40538545907475054,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nurl=os.environ.get('CDP_URL')\nprint('CDP_URL', url)\nwith sync_playwright() as p:\n    browser=p.chromium.connect_over_cdp(url)\n    context=browser.contexts[0]\n    page=context.new_page()\n    page.goto('http://127.0.0.1:53568/shop', wait_until='domcontentloaded')\n    page.wait_for_timeout(1500)\n    print('URL',page.url)\n    print(page.locator('body').inner_text())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].new_page(); page.goto('http://127.0.0.1:53568/shop')\n print(page.locator('body').inner_text())\n print('buttons',page.locator('button').all_text_contents())\n print('links',[(a.inner_text(),a.get_attribute('href')) for a in page.locator('a').all()])\n print('selects',page.locator('select').count())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].new_page(); page.goto('http://127.0.0.1:53568/shop?page=1&sort=price-desc'); page.wait_for_load_state('domcontentloaded'); print(page.locator('body').inner_text())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The most expensive product is the **Drum Roaster**, priced at **GBP 210.00**.",
+  "data": null,
+  "error": null,
+  "e2e_s": 10.238253792049363,
+  "task_s": 9.224489874904975,
+  "wall_ended": 1796180997.0375118,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/shop",
+    "/favicon.ico",
+    "/shop",
+    "/shop"
+  ],
+  "reported_usd": 0.00756113,
+  "unpriced": 0
+}

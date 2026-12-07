@@ -1,0 +1,19 @@
+{
+  "task": "mock-basket",
+  "arm": "fast",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as grace@example.com with the saved password, then add the Blue Kettle and the Stoneware Mug to your basket and tell me the subtotal.",
+  "calls": [],
+  "wall_started": 1796187219.550868,
+  "status": "error",
+  "error": "RuntimeError: Chrome did not start DevTools within 90s",
+  "runtime_diagnostic": "",
+  "e2e_s": 94.33617045800202,
+  "task_s": null,
+  "wall_ended": 1796187314.024639,
+  "reason": "RuntimeError: Chrome did not start DevTools within 90s",
+  "passed": false,
+  "paths": [],
+  "reported_usd": 0,
+  "unpriced": 0
+}

@@ -1,0 +1,106 @@
+{
+  "task": "mock-report-total",
+  "arm": "direct",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/reports. Open the orders report and tell me the total of the orders in it.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182239.545509,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182239-qbChg61dGnHziTba2Ug0",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00505085,
+      "input": 19840,
+      "output": 91,
+      "ended": 1796182240.782913
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182240.929263,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182241-VczNgEV2f02YAKj676U9",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00056309,
+      "input": 19995,
+      "output": 127,
+      "ended": 1796182242.022739
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182242.272734,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182242-PyI4EACsgjDio1Pge2Gd",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00059194,
+      "input": 20157,
+      "output": 151,
+      "ended": 1796182243.5792499
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182243.877167,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182244-w2DvVExPLHD5pMXmdXzb",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00057343,
+      "input": 20348,
+      "output": 122,
+      "ended": 1796182244.976827
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182245.290257,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182245-BPQeLMwW9PeM2Cjz63ZZ",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0006485,
+      "input": 20568,
+      "output": 186,
+      "ended": 1796182246.565147
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796182246.933763,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796182247-9NJDtZEWL8XlQtlnRYn3",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00051715,
+      "input": 20841,
+      "output": 37,
+      "ended": 1796182247.7028449
+    }
+  ],
+  "wall_started": 1796182238.62018,
+  "chrome_s": 0.3917378329206258,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n print('contexts',len(b.contexts))\n for c in b.contexts:\n  print('pages',len(c.pages))\n  for pg in c.pages: print(pg.url)\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n pg=b.contexts[0].pages[0]\n pg.goto('http://127.0.0.1:53568/reports')\n pg.wait_for_load_state('domcontentloaded')\n print(pg.title())\n print(pg.locator('body').inner_text()[:10000])\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); pg=b.contexts[0].pages[0]\n print(pg.locator('body').inner_html()[:6000])\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nfrom playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); pg=b.contexts[0].pages[0]\n with pg.expect_download() as d:\n  pg.get_by_role('link',name='orders report').click()\n dl=d.value\n print('suggested',dl.suggested_filename)\n print(dl.url)\n # read response via request get from browser context\n resp=pg.request.get('http://127.0.0.1:53568/download/report.csv')\n print(resp.status)\n print(resp.text())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The orders total **$139.79**.",
+  "data": null,
+  "error": null,
+  "e2e_s": 9.034456332912669,
+  "task_s": 8.34140762500465,
+  "wall_ended": 1796182248.0044641,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/reports",
+    "/favicon.ico",
+    "/download/report.csv",
+    "/download/report.csv"
+  ],
+  "reported_usd": 0.00794496,
+  "unpriced": 0
+}

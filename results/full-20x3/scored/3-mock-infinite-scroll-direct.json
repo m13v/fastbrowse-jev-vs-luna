@@ -1,0 +1,99 @@
+{
+  "task": "mock-infinite-scroll",
+  "arm": "direct",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/feed. Scroll the feed or load more items until the end of the list is reached, then tell me the total item count.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796185649.8709068,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796185650-ptET66EcxJ2Gi8SUUpYX",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00504285,
+      "input": 19864,
+      "output": 77,
+      "ended": 1796185650.909378
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796185651.083849,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796185651-2o03FsAN05EMXR4cVoyx",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00067157,
+      "input": 20003,
+      "output": 239,
+      "ended": 1796185652.860086
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796185654.165727,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796185654-sGMLJItl4bpdkqrVg6nX",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00083385,
+      "input": 20404,
+      "output": 333,
+      "ended": 1796185656.3964102
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796185686.5216188,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796185686-tx5JlcxbJq4kfVyteIbZ",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00081462,
+      "input": 20760,
+      "output": 317,
+      "ended": 1796185688.4116201
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796185692.334033,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796185692-aOfOer3UMmoAET36Ia3q",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00070124,
+      "input": 21774,
+      "output": 32,
+      "ended": 1796185693.026047
+    }
+  ],
+  "wall_started": 1796185648.67534,
+  "chrome_s": 0.43639454199001193,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio\nfrom playwright.async_api import async_playwright\n\nasync def main():\n async with async_playwright() as p:\n  browser=await p.chromium.connect_over_cdp('ws://127.0.0.1:57354/devtools/browser/1f6fb89f-5802-4ebe-85e5-1373250600df')\n  context=browser.contexts[0]\n  page=await context.new_page()\n  await page.goto('http://127.0.0.1:53568/feed',wait_until='domcontentloaded')\n  await page.wait_for_timeout(700)\n  print('TITLE',await page.title())\n  print((await page.locator('body').inner_text())[:5000])\n  print('url',page.url)\n  await browser.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp('ws://127.0.0.1:57354/devtools/browser/1f6fb89f-5802-4ebe-85e5-1373250600df')\n  page=await b.contexts[0].new_page()\n  await page.goto('http://127.0.0.1:53568/feed',wait_until='domcontentloaded')\n  while True:\n   status=(await page.locator('body').inner_text()).splitlines()[2]\n   print(status)\n   btn=page.get_by_role('button',name='Load more')\n   if await btn.count()==0 or not await btn.is_visible(): break\n   await btn.click()\n   await page.wait_for_timeout(200)\n  txt=await page.locator('body').inner_text()\n  print('FINAL',txt.splitlines()[2], 'items',await page.get_by_text('Feed item',exact=False).count())\n  await b.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 -u - <<'PY'\nimport asyncio\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp('ws://127.0.0.1:57354/devtools/browser/1f6fb89f-5802-4ebe-85e5-1373250600df')\n  page=await b.contexts[0].new_page()\n  await page.goto('http://127.0.0.1:53568/feed',wait_until='domcontentloaded')\n  for i in range(5):\n   print('status', (await page.locator('body').inner_text())[:100].replace('\\\\n',' | '), flush=True)\n   btn=page.get_by_role('button',name='Load more')\n   if await btn.count()==0: break\n   await btn.click(timeout=3000)\n   await page.wait_for_timeout(200)\n  print('FINAL', (await page.locator('body').inner_text())[:150],flush=True)\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The feed ends at **60 items**. I loaded all three batches, and the page showed \u201cShowing 60 of 60 items.\u201d",
+  "data": null,
+  "error": null,
+  "e2e_s": 44.34687954210676,
+  "task_s": 43.45968912518583,
+  "wall_ended": 1796185693.400586,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/feed",
+    "/favicon.ico",
+    "/feed",
+    "/api/feed.json",
+    "/api/feed.json",
+    "/api/feed.json",
+    "/feed",
+    "/api/feed.json",
+    "/api/feed.json",
+    "/api/feed.json"
+  ],
+  "reported_usd": 0.00806413,
+  "unpriced": 0
+}

@@ -1,0 +1,352 @@
+{
+  "task": "mock-cheapest-product",
+  "arm": "fast",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/shop. Which product in the shop is the cheapest? Give its name and price.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180830.403038,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796180831.263716,
+      "generation": "gen-1796180830-J9SX96YevGtPMv2YVD9z",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 8.46e-05,
+      "input": 606,
+      "output": 48
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180830.4034061,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796180831.263177,
+      "generation": "gen-1796180830-N0ZzGbryQInxEPARYVtb",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 6.24e-05,
+      "input": 349,
+      "output": 55
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180831.512216,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180831.6801322,
+      "generation": "gen-dec-1796180831-wpWsk6UXgTZ1RsYcDHRR",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000147504,
+      "input": 3512,
+      "output": 297
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180831.687042,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180831.8633401,
+      "generation": "gen-dec-1796180831-kEugTwCybLJHFGdR9sXz",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 5.8884e-05,
+      "input": 1402,
+      "output": 126
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180831.866622,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796180834.2754712,
+      "generation": "gen-1796180831-2pf3lRv9jw2vjsKvgkus",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00028012,
+      "input": 2885,
+      "output": 421
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180834.280621,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180834.4512231,
+      "generation": "gen-dec-1796180834-xVNFxkRNMyySWVlDoy3i",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000180138,
+      "input": 4289,
+      "output": 262
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180834.452161,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180834.6020632,
+      "generation": "gen-dec-1796180834-efc3WR6aYszYqXV6IlhL",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.9194e-05,
+      "input": 457,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180834.895152,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180835.109345,
+      "generation": "gen-dec-1796180834-gnHDfUkmnBullTaUrujd",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000193578,
+      "input": 4609,
+      "output": 305
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180835.116744,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796180838.446699,
+      "generation": "gen-1796180835-FYTrLVEG0A2zfbaa3zAH",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00044142,
+      "input": 3253,
+      "output": 670
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180838.451536,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180838.617055,
+      "generation": "gen-dec-1796180838-LbYOZconw7IJEVfxnuiJ",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000228396,
+      "input": 5438,
+      "output": 270
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180838.6540952,
+      "schema": "_Recovery",
+      "status": 200,
+      "ended": 1796180839.833042,
+      "generation": "gen-1796180838-QMGkaz6VYZ3NXBH53YAB",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0004384,
+      "input": 3829,
+      "output": 111
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180839.837612,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180840.003291,
+      "generation": "gen-dec-1796180839-e7MIWuchYc3qXyZFkxVG",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000233646,
+      "input": 5563,
+      "output": 270
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180840.0041401,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180840.1775281,
+      "generation": "gen-dec-1796180840-7CvFY44UmTAhUjHS9XZs",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.953e-05,
+      "input": 465,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180840.458563,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180840.703236,
+      "generation": "gen-dec-1796180840-58LZRBVVMNdliQ3Bb8WR",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000241038,
+      "input": 5739,
+      "output": 305
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180840.7100108,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796180843.487916,
+      "generation": "gen-1796180840-y1kpuwSUEDaBuUaT0kud",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00039892,
+      "input": 3668,
+      "output": 502
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180843.493163,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180843.6782138,
+      "generation": "gen-dec-1796180843-yuktMcAbGoDnbO22y3Rs",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000275898,
+      "input": 6569,
+      "output": 270
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180843.6792278,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180843.85267,
+      "generation": "gen-dec-1796180843-ATQL0iLtklvR08epXZFr",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 1.953e-05,
+      "input": 465,
+      "output": 22
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180844.140832,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180844.373992,
+      "generation": "gen-dec-1796180844-RmcnNXjNq5d7EG4UvJMI",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000268464,
+      "input": 6392,
+      "output": 264
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180844.381537,
+      "schema": "_ReadResponse",
+      "status": 200,
+      "ended": 1796180847.398601,
+      "generation": "gen-1796180844-oI1CnDGrUZGBv2IhEhUm",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00047172,
+      "input": 4006,
+      "output": 580
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180847.4015648,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180847.589899,
+      "generation": "gen-dec-1796180847-EHvDZg2ruFVnt95SRs1Z",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000247842,
+      "input": 5901,
+      "output": 60
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180847.401998,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180847.724088,
+      "generation": "gen-dec-1796180847-NXcLk6INtbvItJ8FWUUh",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 0.000402234,
+      "input": 9577,
+      "output": 64
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180847.729362,
+      "schema": "_TextProposals",
+      "status": 200,
+      "ended": 1796180848.677804,
+      "generation": "gen-1796180847-s0byqoijKik0JBXstZyd",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0003606,
+      "input": 3251,
+      "output": 71
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796180848.679095,
+      "schema": null,
+      "status": 200,
+      "ended": 1796180848.846907,
+      "generation": "gen-dec-1796180848-hURzJpiRzNBaJOKeFGPr",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 3.4482e-05,
+      "input": 821,
+      "output": 81
+    }
+  ],
+  "wall_started": 1796180829.967814,
+  "chrome_s": 0.41722625005058944,
+  "decision_model": "jev-1.13",
+  "answer": "The cheapest product is Paper Filters at GBP 4.60. [9](<http://127.0.0.1:53568/shop?page=1&sort=price#:~:text=Paper%20Filters%20%2D%20GBP%204.60>) [10](<http://127.0.0.1:53568/shop?page=1&sort=price#:~:text=Bar%20Cloth%20%2D%20GBP%206.20>) [11](<http://127.0.0.1:53568/shop?page=1&sort=price#:~:text=Stoneware%20Mug%20%2D%20GBP%208.75>) [12](<http://127.0.0.1:53568/shop?page=1&sort=price#:~:text=Drip%20Tray%20%2D%20GBP%209.95>) [13](<http://127.0.0.1:53568/shop?page=1&sort=price#:~:text=House%20Beans%20%2D%20GBP%2011.50>) [14](<http://127.0.0.1:53568/shop?page=1&sort=price#:~:text=Milk%20Thermometer%20%2D%20GBP%2012.40>) [16](<http://127.0.0.1:53568/shop?page=2&sort=price#:~:text=Serving%20Jug%20%2D%20GBP%2015.30>) [17](<http://127.0.0.1:53568/shop?page=2&sort=price#:~:text=Kitchen%20Scale%20%2D%20GBP%2019.20>) [18](<http://127.0.0.1:53568/shop?page=2&sort=price#:~:text=French%20Press%20%2D%20GBP%2027.00>) [19](<http://127.0.0.1:53568/shop?page=2&sort=price#:~:text=Blue%20Kettle%20%2D%20GBP%2034.50>) [20](<http://127.0.0.1:53568/shop?page=2&sort=price#:~:text=Chrome%20Toaster%20%2D%20GBP%2041.00>) [21](<http://127.0.0.1:53568/shop?page=2&sort=price#:~:text=Water%20Tap%20%2D%20GBP%2052.75>) [24](<http://127.0.0.1:53568/shop?page=3&sort=price#:~:text=Burr%20Grinder%20%2D%20GBP%2089.99>) [25](<http://127.0.0.1:53568/shop?page=3&sort=price#:~:text=Drum%20Roaster%20%2D%20GBP%20210.00>)",
+  "data": {
+    "name": "Paper Filters - GBP 4.60",
+    "price": 89.99
+  },
+  "final_url": "http://127.0.0.1:53568/shop?page=3&sort=price",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.005108538,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 2595
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 438
+    },
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 3337
+    },
+    {
+      "who": "llm",
+      "op": "escalate",
+      "ms": 0
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 450
+    },
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 2784
+    },
+    {
+      "who": "jev",
+      "op": "click",
+      "ms": 457
+    },
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 3024
+    }
+  ],
+  "e2e_s": 18.881637500133365,
+  "task_s": 18.458185833180323,
+  "wall_ended": 1796180848.9439921,
+  "reason": "wrong product name='Paper Filters - GBP 4.60' price=89.99",
+  "passed": false,
+  "paths": [
+    "/shop",
+    "/favicon.ico",
+    "/shop",
+    "/shop",
+    "/shop"
+  ],
+  "reported_usd": 0.005108538,
+  "unpriced": 0
+}

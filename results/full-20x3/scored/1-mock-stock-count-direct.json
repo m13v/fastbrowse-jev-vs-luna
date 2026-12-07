@@ -1,0 +1,78 @@
+{
+  "task": "mock-stock-count",
+  "arm": "direct",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/js. How many products does this page say are in stock?",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181059.140435,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181059-DpEnzobst5auH7YPsoNL",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0050851,
+      "input": 20021,
+      "output": 80,
+      "ended": 1796181060.267404
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181060.5217721,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181060-bDuv2icfGbqkJwmrqnrE",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00047246,
+      "input": 20163,
+      "output": 36,
+      "ended": 1796181061.285187
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181061.291313,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181061-jiPxfqVmQOrLRzIwujOb",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0006208,
+      "input": 20223,
+      "output": 202,
+      "ended": 1796181062.5164
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181064.5238972,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796181064-wqmlBAQrxH7qKEV55sGN",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.000483,
+      "input": 20475,
+      "output": 15,
+      "ended": 1796181065.1826718
+    }
+  ],
+  "wall_started": 1796181057.4932952,
+  "chrome_s": 0.4219448328949511,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n  async with async_playwright() as p:\n    browser = await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    context = browser.contexts[0]\n    page = await context.new_page()\n    await page.goto('http://127.0.0.1:53568/js', wait_until='domcontentloaded')\n    await page.wait_for_timeout(1500)\n    print('TITLE:', await page.title())\n    print('TEXT:', (await page.locator('body').inner_text())[:6000])\n    await page.close()\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "The page says **14 products** are in stock.",
+  "data": null,
+  "error": null,
+  "e2e_s": 7.690608874894679,
+  "task_s": 6.522692083846778,
+  "wall_ended": 1796181065.594764,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/js",
+    "/api/products.json",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.006661360000000001,
+  "unpriced": 0
+}

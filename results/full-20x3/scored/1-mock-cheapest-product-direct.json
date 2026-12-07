@@ -1,0 +1,84 @@
+{
+  "task": "mock-cheapest-product",
+  "arm": "direct",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/shop. Which product in the shop is the cheapest? Give its name and price.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180761.025579,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180761-X48uzG1DWFmiFbzD62U2",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00511485,
+      "input": 20060,
+      "output": 100,
+      "ended": 1796180762.0897799
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180762.3698099,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180762-Hp1LhJeXG3erMhrBpBQn",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00061849,
+      "input": 20219,
+      "output": 177,
+      "ended": 1796180763.635356
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180765.372421,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180765-Jk7fu7Eq45mjVCGddt7I",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00068042,
+      "input": 20513,
+      "output": 202,
+      "ended": 1796180766.971968
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796180767.961733,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796180768-KbOfUeNq9zV1wtGG5sQn",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0005513,
+      "input": 20887,
+      "output": 47,
+      "ended": 1796180768.8949919
+    }
+  ],
+  "wall_started": 1796180758.631797,
+  "chrome_s": 0.6254508751444519,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL',''))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n ctx=b.contexts[0]\n page=ctx.new_page()\n page.goto('http://127.0.0.1:53568/shop', wait_until='domcontentloaded')\n page.wait_for_timeout(1000)\n print(page.title())\n print(page.locator('body').inner_text())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n b=p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=b.contexts[0].new_page(); page.goto('http://127.0.0.1:53568/shop',wait_until='domcontentloaded')\n for n in ['2','3']:\n  page.get_by_role('link',name=n, exact=True).click(); page.wait_for_timeout(300)\n  print('PAGE',n); print(page.locator('body').inner_text())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "{\"name\":\"Paper Filters\",\"price\":4.6}",
+  "data": {
+    "name": "Paper Filters",
+    "price": 4.6
+  },
+  "error": null,
+  "e2e_s": 10.261256042169407,
+  "task_s": 8.716868583112955,
+  "wall_ended": 1796180769.036428,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/shop",
+    "/favicon.ico",
+    "/shop",
+    "/shop",
+    "/shop"
+  ],
+  "reported_usd": 0.0069650599999999995,
+  "unpriced": 0
+}

@@ -1,0 +1,1331 @@
+{
+  "schema_version": 2,
+  "releases": [
+    {
+      "fastbrowse_version": "0.5.8",
+      "date": "2026-09-27",
+      "suite": "core",
+      "suite_version": "bd7a00ba",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 13,
+      "arms": {
+        "fastbrowse": {
+          "passed": 39,
+          "total": 39,
+          "excluded": 0,
+          "priced": 39,
+          "seconds": {
+            "median": 13.9,
+            "mean": 16.38974358974359
+          },
+          "dollars": {
+            "median": 0.00526,
+            "mean": 0.006345384615384616
+          }
+        },
+        "browser-use": {
+          "passed": 36,
+          "total": 39,
+          "excluded": 0,
+          "priced": 39,
+          "seconds": {
+            "median": 19.2,
+            "mean": 30.08974358974359
+          },
+          "dollars": {
+            "median": 0.37633,
+            "mean": 0.5037205128205128
+          }
+        }
+      },
+      "task_versions_changed": []
+    },
+    {
+      "fastbrowse_version": "0.5.8",
+      "date": "2026-09-27",
+      "suite": "core",
+      "suite_version": "bd7a00ba",
+      "compared": [
+        "fastbrowse"
+      ],
+      "tasks": 7,
+      "arms": {
+        "fastbrowse": {
+          "passed": 21,
+          "total": 21,
+          "excluded": 0,
+          "priced": 21,
+          "seconds": {
+            "median": 8.9,
+            "mean": 12.447619047619048
+          },
+          "dollars": {
+            "median": 0.00262,
+            "mean": 0.003534285714285714
+          }
+        }
+      },
+      "task_versions_changed": []
+    },
+    {
+      "fastbrowse_version": "0.5.8",
+      "date": "2026-09-27",
+      "suite": "dev",
+      "suite_version": "6b9d5227",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 13,
+      "arms": {
+        "fastbrowse": {
+          "passed": 39,
+          "total": 39,
+          "excluded": 0,
+          "priced": 39,
+          "seconds": {
+            "median": 9.9,
+            "mean": 11.97948717948718
+          },
+          "dollars": {
+            "median": 0.00381,
+            "mean": 0.004888461538461539
+          }
+        },
+        "browser-use": {
+          "passed": 39,
+          "total": 39,
+          "excluded": 0,
+          "priced": 39,
+          "seconds": {
+            "median": 12.7,
+            "mean": 16.72820512820513
+          },
+          "dollars": {
+            "median": 0.18263,
+            "mean": 0.24725076923076922
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "dynamic-loading",
+          "previous": [
+            5
+          ],
+          "current": [
+            6
+          ]
+        },
+        {
+          "task": "frame-heading",
+          "previous": [],
+          "current": [
+            2
+          ]
+        },
+        {
+          "task": "hover-profile",
+          "previous": [
+            5
+          ],
+          "current": [
+            6
+          ]
+        },
+        {
+          "task": "new-window",
+          "previous": [
+            5
+          ],
+          "current": [
+            6
+          ]
+        },
+        {
+          "task": "quotes-rowling-count",
+          "previous": [],
+          "current": [
+            1
+          ]
+        },
+        {
+          "task": "table-largest-due",
+          "previous": [
+            5
+          ],
+          "current": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.8",
+      "date": "2026-09-27",
+      "suite": "heldout",
+      "suite_version": "86a31db4",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 9,
+      "arms": {
+        "fastbrowse": {
+          "passed": 27,
+          "total": 27,
+          "excluded": 0,
+          "priced": 27,
+          "seconds": {
+            "median": 8.7,
+            "mean": 11.055555555555555
+          },
+          "dollars": {
+            "median": 0.0034,
+            "mean": 0.007367777777777778
+          }
+        },
+        "browser-use": {
+          "passed": 27,
+          "total": 27,
+          "excluded": 0,
+          "priced": 27,
+          "seconds": {
+            "median": 12.6,
+            "mean": 17.51851851851852
+          },
+          "dollars": {
+            "median": 0.19697,
+            "mean": 0.2703188888888889
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "countries-namibia-area",
+          "previous": [],
+          "current": [
+            1
+          ]
+        },
+        {
+          "task": "new-tab-page",
+          "previous": [],
+          "current": [
+            1
+          ]
+        },
+        {
+          "task": "quotes-search-lewis",
+          "previous": [],
+          "current": [
+            1
+          ]
+        },
+        {
+          "task": "table-total-due",
+          "previous": [],
+          "current": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.8",
+      "date": "2026-09-27",
+      "suite": "stretch-dev",
+      "suite_version": "534fb29f",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 9,
+      "arms": {
+        "fastbrowse": {
+          "passed": 27,
+          "total": 27,
+          "excluded": 0,
+          "priced": 27,
+          "seconds": {
+            "median": 20.1,
+            "mean": 24.5962962962963
+          },
+          "dollars": {
+            "median": 0.01464,
+            "mean": 0.015047777777777778
+          }
+        },
+        "browser-use": {
+          "passed": 27,
+          "total": 27,
+          "excluded": 0,
+          "priced": 27,
+          "seconds": {
+            "median": 39.8,
+            "mean": 37.94074074074074
+          },
+          "dollars": {
+            "median": 0.31152,
+            "mean": 0.4321988888888889
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "stretch-books-young-adult-one-star",
+          "previous": [],
+          "current": [
+            1
+          ]
+        },
+        {
+          "task": "stretch-datepicker-last-saturday",
+          "previous": [],
+          "current": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.8",
+      "date": "2026-09-27",
+      "suite": "stretch-heldout",
+      "suite_version": "0ab6d8fe",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 3,
+      "arms": {
+        "fastbrowse": {
+          "passed": 9,
+          "total": 9,
+          "excluded": 0,
+          "priced": 9,
+          "seconds": {
+            "median": 15.1,
+            "mean": 14.833333333333332
+          },
+          "dollars": {
+            "median": 0.01156,
+            "mean": 0.011667777777777779
+          }
+        },
+        "browser-use": {
+          "passed": 9,
+          "total": 9,
+          "excluded": 0,
+          "priced": 9,
+          "seconds": {
+            "median": 45.2,
+            "mean": 51.48888888888889
+          },
+          "dollars": {
+            "median": 0.33956,
+            "mean": 0.5466755555555556
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "stretch-books-sequential-art-one-star",
+          "previous": [],
+          "current": [
+            1
+          ]
+        },
+        {
+          "task": "stretch-datepicker-last-sunday",
+          "previous": [],
+          "current": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.7",
+      "date": "2026-09-26",
+      "suite": "core",
+      "suite_version": "af816f31",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 14,
+      "arms": {
+        "fastbrowse": {
+          "passed": 41,
+          "total": 42,
+          "excluded": 0,
+          "priced": 42,
+          "seconds": {
+            "median": 20.4,
+            "mean": 27.27857142857143
+          },
+          "dollars": {
+            "median": 0.00806,
+            "mean": 0.012363333333333334
+          }
+        },
+        "browser-use": {
+          "passed": 39,
+          "total": 42,
+          "excluded": 0,
+          "priced": 42,
+          "seconds": {
+            "median": 18.85,
+            "mean": 31.590476190476192
+          },
+          "dollars": {
+            "median": 0.36238,
+            "mean": 0.5198440476190476
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "arxiv-title",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "expandtesting-login",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "github-license",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "google-flights",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "hn-top",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "internet-login",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "practice-login",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "pypi-newer",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "pypi-structured",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "pypi-version",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "saucedemo-cart",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "saucedemo-checkout",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "saucedemo-locked-out",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "wiki-godel",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.7",
+      "date": "2026-09-26",
+      "suite": "core",
+      "suite_version": "af816f31",
+      "compared": [
+        "fastbrowse",
+        "jev-ultrafast"
+      ],
+      "tasks": 6,
+      "arms": {
+        "fastbrowse": {
+          "passed": 17,
+          "total": 18,
+          "excluded": 0,
+          "priced": 18,
+          "seconds": {
+            "median": 9.600000000000001,
+            "mean": 11.944444444444445
+          },
+          "dollars": {
+            "median": 0.002635,
+            "mean": 0.003468888888888889
+          }
+        },
+        "jev-ultrafast": {
+          "passed": 12,
+          "total": 18,
+          "excluded": 0,
+          "priced": 18,
+          "seconds": {
+            "median": 11.85,
+            "mean": 30.305555555555554
+          },
+          "dollars": {
+            "median": 0.00141,
+            "mean": 0.007655555555555555
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "arxiv-open",
+          "previous": [
+            2
+          ],
+          "current": [
+            4
+          ]
+        },
+        {
+          "task": "flights-search",
+          "previous": [
+            2
+          ],
+          "current": [
+            4
+          ]
+        },
+        {
+          "task": "github-open",
+          "previous": [
+            2
+          ],
+          "current": [
+            4
+          ]
+        },
+        {
+          "task": "hn-comments",
+          "previous": [
+            2
+          ],
+          "current": [
+            4
+          ]
+        },
+        {
+          "task": "pypi-open",
+          "previous": [
+            2
+          ],
+          "current": [
+            4
+          ]
+        },
+        {
+          "task": "wiki-open",
+          "previous": [
+            2
+          ],
+          "current": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.7",
+      "date": "2026-09-26",
+      "suite": "core",
+      "suite_version": "af816f31",
+      "compared": [
+        "fastbrowse"
+      ],
+      "tasks": 1,
+      "arms": {
+        "fastbrowse": {
+          "passed": 3,
+          "total": 3,
+          "excluded": 0,
+          "priced": 3,
+          "seconds": {
+            "median": 36.6,
+            "mean": 36.56666666666666
+          },
+          "dollars": {
+            "median": 0.00476,
+            "mean": 0.004743333333333334
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "saucedemo-pause",
+          "previous": [
+            2
+          ],
+          "current": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.7",
+      "date": "2026-09-26",
+      "suite": "dev",
+      "suite_version": "f696dab6",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 8,
+      "arms": {
+        "fastbrowse": {
+          "passed": 24,
+          "total": 24,
+          "excluded": 0,
+          "priced": 24,
+          "seconds": {
+            "median": 18.85,
+            "mean": 17.7125
+          },
+          "dollars": {
+            "median": 0.00584,
+            "mean": 0.008855416666666666
+          }
+        },
+        "browser-use": {
+          "passed": 24,
+          "total": 24,
+          "excluded": 0,
+          "priced": 24,
+          "seconds": {
+            "median": 8.100000000000001,
+            "mean": 10.983333333333334
+          },
+          "dollars": {
+            "median": 0.13332,
+            "mean": 0.18791416666666666
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "books-travel-priciest",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "dynamic-loading",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "hockey-bruins-1990",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "hover-profile",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "nested-frames",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "oscars-2012",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "pizza-order",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "ruff-release",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.7",
+      "date": "2026-09-26",
+      "suite": "heldout",
+      "suite_version": "90b5446e",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 9,
+      "arms": {
+        "fastbrowse": {
+          "passed": 27,
+          "total": 27,
+          "excluded": 0,
+          "priced": 27,
+          "seconds": {
+            "median": 17.1,
+            "mean": 27.885185185185186
+          },
+          "dollars": {
+            "median": 0.00777,
+            "mean": 0.019624074074074075
+          }
+        },
+        "browser-use": {
+          "passed": 27,
+          "total": 27,
+          "excluded": 0,
+          "priced": 27,
+          "seconds": {
+            "median": 11.4,
+            "mean": 17.992592592592594
+          },
+          "dollars": {
+            "median": 0.20228,
+            "mean": 0.2778703703703704
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "books-mystery-cheapest",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "countries-mongolia",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "crates-serde",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "httpx-requires-python",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "new-window",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "quotes-einstein-count",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "quotes-js-page2",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "quotes-search",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        },
+        {
+          "task": "table-largest-due",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.7",
+      "date": "2026-09-26",
+      "suite": "stretch-dev",
+      "suite_version": "c174a854",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 5,
+      "arms": {
+        "fastbrowse": {
+          "passed": 13,
+          "total": 15,
+          "excluded": 0,
+          "priced": 15,
+          "seconds": {
+            "median": 35.7,
+            "mean": 59.74666666666667
+          },
+          "dollars": {
+            "median": 0.03018,
+            "mean": 0.05130933333333333
+          }
+        },
+        "browser-use": {
+          "passed": 15,
+          "total": 15,
+          "excluded": 0,
+          "priced": 15,
+          "seconds": {
+            "median": 44.3,
+            "mean": 42.92
+          },
+          "dollars": {
+            "median": 0.57112,
+            "mean": 0.5722106666666666
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "stretch-books-nonfiction-five-star",
+          "previous": [
+            5
+          ],
+          "current": [
+            7
+          ]
+        },
+        {
+          "task": "stretch-bstack-apple-google",
+          "previous": [
+            4
+          ],
+          "current": [
+            6
+          ]
+        },
+        {
+          "task": "stretch-date-range-monday",
+          "previous": [
+            4
+          ],
+          "current": [
+            6
+          ]
+        },
+        {
+          "task": "stretch-wizard-correction",
+          "previous": [
+            4
+          ],
+          "current": [
+            6
+          ]
+        },
+        {
+          "task": "stretch-wizard-review",
+          "previous": [
+            3
+          ],
+          "current": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.7",
+      "date": "2026-09-26",
+      "suite": "stretch-heldout",
+      "suite_version": "d7d3a074",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 3,
+      "arms": {
+        "fastbrowse": {
+          "passed": 6,
+          "total": 9,
+          "excluded": 0,
+          "priced": 9,
+          "seconds": {
+            "median": 50.0,
+            "mean": 78.77777777777777
+          },
+          "dollars": {
+            "median": 0.04589,
+            "mean": 0.10979
+          }
+        },
+        "browser-use": {
+          "passed": 9,
+          "total": 9,
+          "excluded": 0,
+          "priced": 9,
+          "seconds": {
+            "median": 26.4,
+            "mean": 37.8
+          },
+          "dollars": {
+            "median": 0.22272,
+            "mean": 0.31107444444444443
+          }
+        }
+      },
+      "task_versions_changed": [
+        {
+          "task": "stretch-bstack-apple-samsung",
+          "previous": [
+            4
+          ],
+          "current": [
+            6
+          ]
+        },
+        {
+          "task": "stretch-calendar-first-friday",
+          "previous": [
+            5
+          ],
+          "current": [
+            7
+          ]
+        },
+        {
+          "task": "stretch-quotes-top-authors",
+          "previous": [
+            4
+          ],
+          "current": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "fastbrowse_version": "0.5.6",
+      "date": "2026-09-25",
+      "suite": "core",
+      "suite_version": "9b765b1a",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 13,
+      "arms": {
+        "fastbrowse": {
+          "passed": 36,
+          "total": 37,
+          "excluded": 5,
+          "priced": 37,
+          "seconds": {
+            "median": 22.7,
+            "mean": 34.921621621621625
+          },
+          "dollars": {
+            "median": 0.00407,
+            "mean": 0.0068672972972972975
+          }
+        },
+        "browser-use": {
+          "passed": 33,
+          "total": 37,
+          "excluded": 5,
+          "priced": 37,
+          "seconds": {
+            "median": 40.7,
+            "mean": 64.46486486486486
+          },
+          "dollars": {
+            "median": 0.47755,
+            "mean": 0.49733405405405406
+          }
+        }
+      },
+      "task_versions_changed": []
+    },
+    {
+      "fastbrowse_version": "0.5.6",
+      "date": "2026-09-25",
+      "suite": "core",
+      "suite_version": "9b765b1a",
+      "compared": [
+        "fastbrowse",
+        "jev-ultrafast"
+      ],
+      "tasks": 5,
+      "arms": {
+        "fastbrowse": {
+          "passed": 13,
+          "total": 13,
+          "excluded": 5,
+          "priced": 13,
+          "seconds": {
+            "median": 32.7,
+            "mean": 40.91538461538462
+          },
+          "dollars": {
+            "median": 0.00307,
+            "mean": 0.0042746153846153845
+          }
+        },
+        "jev-ultrafast": {
+          "passed": 9,
+          "total": 13,
+          "excluded": 5,
+          "priced": 12,
+          "seconds": {
+            "median": 13.2,
+            "mean": 34.684615384615384
+          },
+          "dollars": {
+            "median": null,
+            "mean": null
+          }
+        }
+      },
+      "task_versions_changed": []
+    },
+    {
+      "fastbrowse_version": "0.5.6",
+      "date": "2026-09-25",
+      "suite": "core",
+      "suite_version": "9b765b1a",
+      "compared": [
+        "fastbrowse"
+      ],
+      "tasks": 1,
+      "arms": {
+        "fastbrowse": {
+          "passed": 3,
+          "total": 3,
+          "excluded": 0,
+          "priced": 3,
+          "seconds": {
+            "median": 38.8,
+            "mean": 45.233333333333334
+          },
+          "dollars": {
+            "median": 0.0025,
+            "mean": 0.006216666666666667
+          }
+        }
+      },
+      "task_versions_changed": []
+    },
+    {
+      "fastbrowse_version": "0.5.6",
+      "date": "2026-09-25",
+      "suite": "dev",
+      "suite_version": "d562020d",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 7,
+      "arms": {
+        "fastbrowse": {
+          "passed": 21,
+          "total": 21,
+          "excluded": 3,
+          "priced": 21,
+          "seconds": {
+            "median": 18.2,
+            "mean": 19.79047619047619
+          },
+          "dollars": {
+            "median": 0.00513,
+            "mean": 0.006815714285714286
+          }
+        },
+        "browser-use": {
+          "passed": 19,
+          "total": 21,
+          "excluded": 3,
+          "priced": 21,
+          "seconds": {
+            "median": 12.8,
+            "mean": 12.457142857142857
+          },
+          "dollars": {
+            "median": 0.13075,
+            "mean": 0.14404142857142857
+          }
+        }
+      },
+      "task_versions_changed": []
+    },
+    {
+      "fastbrowse_version": "0.5.6",
+      "date": "2026-09-25",
+      "suite": "heldout",
+      "suite_version": "18b64a73",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 9,
+      "arms": {
+        "fastbrowse": {
+          "passed": 25,
+          "total": 25,
+          "excluded": 2,
+          "priced": 25,
+          "seconds": {
+            "median": 19.5,
+            "mean": 29.844
+          },
+          "dollars": {
+            "median": 0.00716,
+            "mean": 0.0173596
+          }
+        },
+        "browser-use": {
+          "passed": 24,
+          "total": 25,
+          "excluded": 2,
+          "priced": 25,
+          "seconds": {
+            "median": 14.8,
+            "mean": 20.34
+          },
+          "dollars": {
+            "median": 0.19622,
+            "mean": 0.225554
+          }
+        }
+      },
+      "task_versions_changed": []
+    },
+    {
+      "fastbrowse_version": "0.5.6",
+      "date": "2026-09-25",
+      "suite": "stretch-dev",
+      "suite_version": "69abd819",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 5,
+      "arms": {
+        "fastbrowse": {
+          "passed": 12,
+          "total": 15,
+          "excluded": 0,
+          "priced": 15,
+          "seconds": {
+            "median": 57.0,
+            "mean": 78.79333333333334
+          },
+          "dollars": {
+            "median": 0.02709,
+            "mean": 0.036614
+          }
+        },
+        "browser-use": {
+          "passed": 15,
+          "total": 15,
+          "excluded": 0,
+          "priced": 15,
+          "seconds": {
+            "median": 59.9,
+            "mean": 79.19333333333333
+          },
+          "dollars": {
+            "median": 0.37323,
+            "mean": 0.579008
+          }
+        }
+      },
+      "task_versions_changed": []
+    },
+    {
+      "fastbrowse_version": "0.5.6",
+      "date": "2026-09-25",
+      "suite": "stretch-heldout",
+      "suite_version": "f3f5c3f7",
+      "compared": [
+        "fastbrowse",
+        "browser-use"
+      ],
+      "tasks": 3,
+      "arms": {
+        "fastbrowse": {
+          "passed": 6,
+          "total": 8,
+          "excluded": 1,
+          "priced": 8,
+          "seconds": {
+            "median": 101.55,
+            "mean": 94.3125
+          },
+          "dollars": {
+            "median": 0.028325000000000003,
+            "mean": 0.0990375
+          }
+        },
+        "browser-use": {
+          "passed": 8,
+          "total": 8,
+          "excluded": 1,
+          "priced": 8,
+          "seconds": {
+            "median": 38.35,
+            "mean": 66.9625
+          },
+          "dollars": {
+            "median": 0.23953,
+            "mean": 0.4367075
+          }
+        }
+      },
+      "task_versions_changed": []
+    }
+  ]
+}

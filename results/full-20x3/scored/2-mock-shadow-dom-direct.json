@@ -1,0 +1,96 @@
+{
+  "task": "mock-shadow-dom",
+  "arm": "direct",
+  "rep": 2,
+  "prompt": "Start at http://127.0.0.1:53568/widgets. Confirm the reference 'REF-9988' in the shadow root form.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183447.089976,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183447-TgerlTbbig9N0moWr2U3",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0050421,
+      "input": 19853,
+      "output": 79,
+      "ended": 1796183448.168758
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183448.316549,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183448-6IArNG6mv5YLuxvpxMJZ",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0006346,
+      "input": 19993,
+      "output": 202,
+      "ended": 1796183449.6523468
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183450.225078,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183450-33fjwOgNuI4wPHXhiOzK",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00063715,
+      "input": 20260,
+      "output": 170,
+      "ended": 1796183451.457312
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183452.385642,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183452-r3YmGp17m2uB6FkFkbQ9",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00072849,
+      "input": 20675,
+      "output": 219,
+      "ended": 1796183453.980684
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796183454.889673,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796183454-342yrAP8Fn6X84bKAI1u",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00051004,
+      "input": 20955,
+      "output": 26,
+      "ended": 1796183455.589618
+    }
+  ],
+  "wall_started": 1796183445.887406,
+  "chrome_s": 0.4762163329869509,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint(os.environ.get('CDP_URL'))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  ctx=b.contexts[0]\n  page=await ctx.new_page()\n  await page.goto('http://127.0.0.1:53568/widgets')\n  await page.wait_for_load_state('domcontentloaded')\n  print('title',await page.title())\n  print((await page.locator('body').inner_text())[:5000])\n  print('url',page.url)\n  await page.screenshot(path='/tmp/widgets.png')\n  await b.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=await b.contexts[0].new_page(); await page.goto('http://127.0.0.1:53568/widgets'); await page.wait_for_timeout(500)\n  print(await page.locator('body').evaluate('e=>e.innerHTML'))\n  print('frames',[(f.url) for f in page.frames])\n  await b.close()\nasyncio.run(main())\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport asyncio, os\nfrom playwright.async_api import async_playwright\nasync def main():\n async with async_playwright() as p:\n  b=await p.chromium.connect_over_cdp(os.environ['CDP_URL']); page=await b.contexts[0].new_page(); await page.goto('http://127.0.0.1:53568/widgets')\n  await page.locator('#ref').fill('REF-9988')\n  await page.get_by_role('button',name='Confirm reference').click()\n  await page.wait_for_load_state('networkidle')\n  print('url',page.url)\n  print('body',await page.locator('body').inner_text())\n  await b.close()\nasyncio.run(main())\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Confirmed reference `REF-9988`. The page reported: \u201cReference 'REF-9988' confirmed.\u201d",
+  "data": null,
+  "error": null,
+  "e2e_s": 9.674461083021015,
+  "task_s": 8.72274541691877,
+  "wall_ended": 1796183455.997598,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/widgets",
+    "/widgets/note",
+    "/favicon.ico",
+    "/widgets",
+    "/widgets/note",
+    "/widgets",
+    "/widgets/note"
+  ],
+  "reported_usd": 0.00755238,
+  "unpriced": 0
+}

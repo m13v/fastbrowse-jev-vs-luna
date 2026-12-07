@@ -1,0 +1,96 @@
+{
+  "task": "mock-sign-out",
+  "arm": "direct",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as grace@example.com with the saved password, then sign out and tell me you are signed out.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179844.9307132,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179845-QEcSDOsnRXVWOpQo3rfY",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0050676,
+      "input": 19871,
+      "output": 100,
+      "ended": 1796179846.258274
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179846.368713,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179846-BwhujDY03kVWwqRY1mXi",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00078046,
+      "input": 20037,
+      "output": 341,
+      "ended": 1796179849.310047
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179849.6520698,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179849-R0089kHHE7Rl2pVYJJK0",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00074978,
+      "input": 20463,
+      "output": 242,
+      "ended": 1796179851.3284822
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179852.220343,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179852-7vOak0gXH57nt5MH9vil",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00074905,
+      "input": 20780,
+      "output": 260,
+      "ended": 1796179854.634773
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796179855.330036,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796179855-LfCjt9qyioCyNuy7MZbK",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00053289,
+      "input": 21111,
+      "output": 34,
+      "ended": 1796179856.205011
+    }
+  ],
+  "wall_started": 1796179843.9701152,
+  "chrome_s": 0.3889041659422219,
+  "commands": [
+    "/bin/zsh -lc \"python3 -c 'import os; print(os.environ.get(\\\"CDP_URL\\\")); print(\\\"FIXTURE_VALUE available:\\\", bool(os.environ.get(\\\"FIXTURE_VALUE\\\")))'\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    context = browser.contexts[0]\n    page = context.new_page()\n    page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n    print('URL:', page.url)\n    print('TITLE:', page.title())\n    print('BODY:', page.locator('body').inner_text()[:3000])\n    for inp in page.locator('input').all():\n        print('INPUT', inp.get_attribute('type'), inp.get_attribute('name'), inp.get_attribute('placeholder'))\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page = browser.contexts[0].new_page()\n    page.goto('http://127.0.0.1:53568/login', wait_until='domcontentloaded')\n    page.locator('input[type=email]').fill('grace@example.com')\n    page.locator('input[type=password]').fill(os.environ['FIXTURE_VALUE'])\n    page.get_by_role('button', name='Sign in').click()\n    page.wait_for_load_state('domcontentloaded')\n    page.wait_for_timeout(500)\n    print('AFTER LOGIN URL:', page.url)\n    print('BODY:', page.locator('body').inner_text()[:3000])\nPY\"",
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n    page = browser.contexts[0].new_page()\n    page.goto('http://127.0.0.1:53568/account', wait_until='domcontentloaded')\n    page.get_by_role('link', name='Sign out').click()\n    page.wait_for_load_state('domcontentloaded')\n    page.wait_for_timeout(300)\n    print('URL:', page.url)\n    print('BODY:', page.locator('body').inner_text()[:2000])\n    print('ACCOUNT PAGE:', page.get_by_text('Signed in as grace@example.com', exact=True).count() > 0)\nPY\""
+  ],
+  "status": "completed",
+  "answer": "Signed in as `grace@example.com`, then signed out. The browser returned to the home page, and the signed-in account message is gone.",
+  "data": null,
+  "error": null,
+  "e2e_s": 12.23737012501806,
+  "task_s": 11.562560542020947,
+  "wall_ended": 1796179856.4004438,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/login",
+    "/favicon.ico",
+    "/login",
+    "/account",
+    "/account",
+    "/logout",
+    "/"
+  ],
+  "reported_usd": 0.00787978,
+  "unpriced": 0
+}

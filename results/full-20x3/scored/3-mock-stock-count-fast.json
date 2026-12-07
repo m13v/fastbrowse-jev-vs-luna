@@ -1,0 +1,132 @@
+{
+  "task": "mock-stock-count",
+  "arm": "fast",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:49276/js. How many products does this page say are in stock?",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796188803.691798,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796188805.331685,
+      "generation": "gen-1796188803-MTn2PaQIhf3rNW1WTjS6",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001302,
+      "input": 602,
+      "output": 140
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796188803.697788,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796188805.01041,
+      "generation": "gen-1796188803-sC8m64xFg3CUaN2Ww8qI",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 6.3e-05,
+      "input": 345,
+      "output": 57
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796188805.5297651,
+      "schema": null,
+      "status": 200,
+      "ended": 1796188805.7138932,
+      "generation": "gen-dec-1796188805-IJsn5Q5x137LhOrFWg8f",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 8.9712e-05,
+      "input": 2136,
+      "output": 192
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796188805.745698,
+      "schema": null,
+      "status": 200,
+      "ended": 1796188805.914459,
+      "generation": "gen-dec-1796188805-CZR3KuCDnI6WNXWTrBEM",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 3.1836e-05,
+      "input": 758,
+      "output": 68
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796188805.925872,
+      "schema": null,
+      "status": 200,
+      "ended": 1796188806.172171,
+      "generation": "gen-dec-1796188805-m1SUYAKRIETm4C7JZMjA",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 4.6158e-05,
+      "input": 1099,
+      "output": 60
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796188805.927897,
+      "schema": null,
+      "status": 200,
+      "ended": 1796188806.105919,
+      "generation": "gen-dec-1796188805-qZjjSRoAdGKpEIbgZ293",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 4.095e-05,
+      "input": 975,
+      "output": 64
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796188806.215213,
+      "schema": "_AnswerDraft",
+      "status": 200,
+      "ended": 1796188807.00026,
+      "generation": "gen-1796188806-7iLduQ145iazHpILwWXk",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 8.31e-05,
+      "input": 466,
+      "output": 73
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796188807.003406,
+      "schema": null,
+      "status": 200,
+      "ended": 1796188807.1748831,
+      "generation": "gen-dec-1796188807-pfKAos0dCpYHlqLJaFf7",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 4.1622e-05,
+      "input": 991,
+      "output": 64
+    }
+  ],
+  "wall_started": 1796188801.970624,
+  "chrome_s": 1.6439704578369856,
+  "decision_model": "jev-1.13",
+  "answer": "The page says 14 products are in stock. [1](<http://127.0.0.1:49276/js#:~:text=In%20stock%3A%2014%20products>)",
+  "data": null,
+  "final_url": "http://127.0.0.1:49276/js",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.000526578,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 194
+    }
+  ],
+  "e2e_s": 5.216091791866347,
+  "task_s": 3.5534299169667065,
+  "wall_ended": 1796188807.311352,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/js",
+    "/api/products.json",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.000526578,
+  "unpriced": 0
+}

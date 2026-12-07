@@ -1,0 +1,55 @@
+{
+  "task": "mock-cheapest-product",
+  "arm": "direct",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:49276/shop. Which product in the shop is the cheapest? Give its name and price.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796188424.03021,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796188424-43KhiyIMt6ccHzjXPgem",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0052596,
+      "input": 20095,
+      "output": 236,
+      "ended": 1796188425.678872
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796188426.1417441,
+      "output_cap": null,
+      "status": 200,
+      "generation": "gen-1796188426-9SdCik3idpQgkozQPxgd",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.00052544,
+      "input": 20495,
+      "output": 23,
+      "ended": 1796188427.007884
+    }
+  ],
+  "wall_started": 1796188422.548482,
+  "chrome_s": 0.37894391594454646,
+  "commands": [
+    "/bin/zsh -lc \"python3 - <<'PY'\nimport os\nprint('CDP_URL', os.environ.get('CDP_URL'))\ntry:\n from playwright.sync_api import sync_playwright\n with sync_playwright() as p:\n  b=p.chromium.connect_over_cdp(os.environ['CDP_URL'])\n  page=b.new_page()\n  page.goto('http://127.0.0.1:49276/shop', wait_until='domcontentloaded')\n  print(page.title())\n  print(page.locator('body').inner_text())\nexcept Exception as e: print(type(e).__name__, e)\nPY\""
+  ],
+  "status": "completed",
+  "answer": "{\"name\":\"Stoneware Mug\",\"price\":8.75}",
+  "data": {
+    "name": "Stoneware Mug",
+    "price": 8.75
+  },
+  "error": null,
+  "e2e_s": 4.364693749928847,
+  "task_s": 3.3136870418675244,
+  "wall_ended": 1796188427.199494,
+  "reason": "wrong product name='Stoneware Mug' price=8.75",
+  "passed": false,
+  "paths": [
+    "/shop",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.00578504,
+  "unpriced": 0
+}

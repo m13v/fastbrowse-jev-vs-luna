@@ -1,0 +1,19 @@
+{
+  "task": "mock-order-validation",
+  "arm": "direct",
+  "rep": 3,
+  "prompt": "Start at http://127.0.0.1:53568/login. Sign in as grace@example.com with the saved password, add the Blue Kettle to your basket, and place an order for Grace Hopper using the postcode NOTAPOSTCODE. If the site rejects anything, fix it and place the order using the postcode SW1A 1AA. You are authorized to submit the requested action.",
+  "calls": [],
+  "wall_started": 1796187448.8550138,
+  "status": "error",
+  "error": "RuntimeError: Chrome exited with status -6 before DevTools started",
+  "runtime_diagnostic": "",
+  "e2e_s": 1.4679464590735734,
+  "task_s": null,
+  "wall_ended": 1796187450.322983,
+  "reason": "RuntimeError: Chrome exited with status -6 before DevTools started",
+  "passed": false,
+  "paths": [],
+  "reported_usd": 0,
+  "unpriced": 0
+}

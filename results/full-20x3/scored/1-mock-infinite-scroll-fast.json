@@ -1,0 +1,143 @@
+{
+  "task": "mock-infinite-scroll",
+  "arm": "fast",
+  "rep": 1,
+  "prompt": "Start at http://127.0.0.1:53568/feed. Scroll the feed or load more items until the end of the list is reached, then tell me the total item count.",
+  "calls": [
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181718.206503,
+      "schema": "Plan",
+      "status": 200,
+      "ended": 1796181719.979923,
+      "generation": "gen-1796181718-T6IbZzjnGwQsD8PzYZOj",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0001745,
+      "input": 615,
+      "output": 226
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181718.207114,
+      "schema": "Shortcut",
+      "status": 200,
+      "ended": 1796181719.466053,
+      "generation": "gen-1796181718-liXpfvMnHKjy0D0JXCtW",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 6.98e-05,
+      "input": 358,
+      "output": 68
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796181719.7168052,
+      "schema": null,
+      "status": 200,
+      "ended": 1796181719.940269,
+      "generation": "gen-dec-1796181719-uGIfV6m0cLa4w0vkycYF",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 9.891e-05,
+      "input": 2355,
+      "output": 201
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796181719.987512,
+      "schema": null,
+      "status": 200,
+      "ended": 1796181720.160861,
+      "generation": "gen-dec-1796181720-EoJq9gGsVy6QWqYo7XSS",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 8.5806e-05,
+      "input": 2043,
+      "output": 242
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796181720.162741,
+      "schema": null,
+      "status": 200,
+      "ended": 1796181720.316864,
+      "generation": "gen-dec-1796181720-ZiS2x6MuwPK5yYCvZum6",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 5.3256e-05,
+      "input": 1268,
+      "output": 60
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796181720.1630862,
+      "schema": null,
+      "status": 200,
+      "ended": 1796181720.310741,
+      "generation": "gen-dec-1796181720-Ql8pgfsJAufUf0Gm05s0",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 4.2546e-05,
+      "input": 1013,
+      "output": 64
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181720.31837,
+      "schema": "_AnswerDraft",
+      "status": 200,
+      "ended": 1796181721.095878,
+      "generation": "gen-1796181720-LksNdFwFiLZPTLZrxafh",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 8.46e-05,
+      "input": 486,
+      "output": 72
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "sent": 1796181720.336522,
+      "schema": "LLMVerdict",
+      "status": 200,
+      "ended": 1796181722.089196,
+      "generation": "gen-1796181720-DtK6KDdCipXb1AMqjhpl",
+      "reported_model": "openai/gpt-6-luna",
+      "cost": 0.0002742,
+      "input": 2282,
+      "output": 92
+    },
+    {
+      "model": "jev-1.13",
+      "sent": 1796181722.0905442,
+      "schema": null,
+      "status": 200,
+      "ended": 1796181722.267643,
+      "generation": "gen-dec-1796181722-65AM4E7NbOh2soZYoREc",
+      "reported_model": "typesafe/jev-1.13-20260917",
+      "cost": 4.2546e-05,
+      "input": 1013,
+      "output": 64
+    }
+  ],
+  "wall_started": 1796181717.7256472,
+  "chrome_s": 0.44580079102888703,
+  "decision_model": "jev-1.13",
+  "answer": "The feed contains 60 items in total. [1](<http://127.0.0.1:53568/feed#:~:text=Showing%2020%20of%2060%20items.>)",
+  "data": null,
+  "final_url": "http://127.0.0.1:53568/feed",
+  "status": "complete",
+  "error": null,
+  "sdk_cost": 0.000926164,
+  "steps": [
+    {
+      "who": "jev",
+      "op": "read",
+      "ms": 181
+    }
+  ],
+  "e2e_s": 4.544760040938854,
+  "task_s": 4.092516582924873,
+  "wall_ended": 1796181722.386558,
+  "reason": null,
+  "passed": true,
+  "paths": [
+    "/feed",
+    "/favicon.ico"
+  ],
+  "reported_usd": 0.000926164,
+  "unpriced": 0
+}
